@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 580" fill="none">
-  <path d="M168 98A222 222 0 1 1 356 502" stroke="#302E2A" stroke-width="7" stroke-linecap="round" />
-  <path d="M126 420c28 34 72 64 134 80" stroke="#302E2A" stroke-width="6" stroke-linecap="round" />
-  <path d="M134 410c-22-14-42-10-50 4 14 14 34 16 50-4Zm18-32c-26-10-44-2-48 14 18 10 38 6 48-14Zm22-30c-28-4-44 8-44 24 20 6 38-2 44-24Zm-44 84c-8 22-24 34-40 34 2-18 16-32 40-34Zm34 24c-4 22-18 36-34 38 0-18 12-34 34-38Z" stroke="#302E2A" stroke-width="4.5" stroke-linejoin="round" />
-  <text x="290" y="330" text-anchor="middle" fill="#302E2A" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="185" font-weight="400">&amp;</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 580" fill="none"><path d="M168 98A222 222 0 1 1 356 502" stroke="#302E2A" stroke-width="7" stroke-linecap="round" /><path d="M126 420c28 34 72 64 134 80" stroke="#302E2A" stroke-width="6" stroke-linecap="round" /><path d="M134 410c-22-14-42-10-50 4 14 14 34 16 50-4Zm18-32c-26-10-44-2-48 14 18 10 38 6 48-14Zm22-30c-28-4-44 8-44 24 20 6 38-2 44-24Zm-44 84c-8 22-24 34-40 34 2-18 16-32 40-34Zm34 24c-4 22-18 36-34 38 0-18 12-34 34-38Z" stroke="#302E2A" stroke-width="4.5" stroke-linejoin="round" /><text x="290" y="330" text-anchor="middle" fill="#302E2A" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="185" font-weight="400">&amp;</text></svg>

@@ -3,7 +3,7 @@
  *
  * Replace every `[TBD: ...]` placeholder with the new couple's verified details
  * before final content population. Image assets currently point to neutral SVG
- * placeholders matching exact aspect ratios until Milestone 3E photo integration.
+ * placeholders matching exact aspect ratios until Milestone 3E-B photo integration.
  */
 export const WEDDING_EVENT = {
   // 1. Couple & Monogram Identity
@@ -90,11 +90,16 @@ export const WEDDING_EVENT = {
     googlePlaceId: null,
     googleMapsUrl: '#scene-venue',
     schematicRoute: {
-      ariaLabel: 'Illustrated route map showing approach to reception venue',
+      isConfigured: false,
+      ariaLabel: 'Illustrated route map placeholder showing approach to reception venue',
       originLabel: '[TBD: Origin Bus Stand / Rly Stn]',
       midpointLabel: '[TBD: Approach Landmark Rd]',
       destinationTitle: '[TBD: Venue Hall]',
-      destinationSubtitle: '[TBD: Area · City]'
+      destinationSubtitle: '[TBD: Area · City]',
+      roadPathD: 'M28 175C95 168 150 135 215 112C265 94 320 82 385 68',
+      originPoint: { cx: 58, cy: 171, labelX: 32, labelY: 198 },
+      midpointPoint: { cx: 198, cy: 118, labelX: 148, labelY: 146 },
+      destinationPoint: { cx: 318, cy: 82 }
     }
   },
 
@@ -117,8 +122,10 @@ export const WEDDING_EVENT = {
   },
 
   // 7. Photographs, Gallery Crops, Monogram & Intro Film Settings
+  //    Target replacement filenames are documented in ASSET_REPLACEMENT_MANIFEST.md
   assets: {
     monogramImage: 'assets/icons/monogram-placeholder.svg',
+    monogramFallback: 'assets/icons/monogram-placeholder.svg',
     introFilm: {
       enabled: false,
       movSrc: 'assets/film/couple-walk-alpha.mov',
@@ -128,28 +135,36 @@ export const WEDDING_EVENT = {
       ariaLabel: 'Opening walking film animation'
     },
     heroPortrait: {
+      // Final target path: assets/images/hero-couple.webp (1080x1620, 2:3)
       src: 'assets/images/placeholder-2x3.svg',
+      fallbackSrc: 'assets/images/placeholder-2x3.svg',
       alt: 'Couple hero portrait placeholder (2:3)',
       width: 1080,
       height: 1620,
       objectPosition: 'center 18%'
     },
     groomPortrait: {
+      // Final target path: assets/images/groom-portrait.webp (800x1200, 2:3)
       src: 'assets/images/placeholder-2x3.svg',
+      fallbackSrc: 'assets/images/placeholder-2x3.svg',
       alt: 'Groom portrait placeholder (2:3)',
       width: 800,
       height: 1200,
       objectPosition: 'center center'
     },
     bridePortrait: {
+      // Final target path: assets/images/bride-portrait.webp (800x1200, 2:3)
       src: 'assets/images/placeholder-2x3.svg',
+      fallbackSrc: 'assets/images/placeholder-2x3.svg',
       alt: 'Bride portrait placeholder (2:3)',
       width: 800,
       height: 1200,
       objectPosition: 'center center'
     },
     couplePrimaryPortrait: {
+      // Final target path: assets/images/couple-primary.webp (1080x1620, 2:3; shared with Lightbox)
       src: 'assets/images/placeholder-2x3.svg',
+      fallbackSrc: 'assets/images/placeholder-2x3.svg',
       alt: 'Primary couple portrait placeholder (2:3)',
       width: 1080,
       height: 1620,
@@ -158,22 +173,28 @@ export const WEDDING_EVENT = {
     },
     galleryCrops: {
       hands: {
+        // Final target path: assets/images/detail-hands.webp (1000x800, 5:4)
         tabLabel: 'Hands & Mehendi',
         src: 'assets/images/placeholder-5x4.svg',
+        fallbackSrc: 'assets/images/placeholder-5x4.svg',
         alt: 'Detail crop placeholder I (5:4)',
         caption: 'Detail I · Clasped Hands, Mehendi & Bangles',
         objectPosition: 'center center'
       },
       closeup: {
+        // Final target path: assets/images/detail-closeup.webp (1000x800, 5:4)
         tabLabel: 'Together',
         src: 'assets/images/placeholder-5x4.svg',
+        fallbackSrc: 'assets/images/placeholder-5x4.svg',
         alt: 'Detail crop placeholder II (5:4)',
         caption: 'Detail II · [TBD: Couple] — Together',
         objectPosition: 'center center'
       },
       rings: {
+        // Final target path: assets/images/detail-rings.webp (1000x800, 5:4)
         tabLabel: 'The Rings',
         src: 'assets/images/placeholder-5x4.svg',
+        fallbackSrc: 'assets/images/placeholder-5x4.svg',
         alt: 'Detail crop placeholder III (5:4)',
         caption: 'Detail III · The Rings',
         objectPosition: 'center center'

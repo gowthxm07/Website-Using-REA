@@ -5,6 +5,8 @@
  * portrait lightbox modal with focus trapping & scroll lock, and ?to= guest banner.
  */
 
+import { applyImageWithFallback } from './hydrate.js';
+
 let toastTimeoutId = null;
 let isLightboxVisible = false;
 let lastFocusedBeforeLightbox = null;
@@ -158,9 +160,7 @@ export function switchEditorialCrop(mode, eventConfig) {
   const target = crops[mode] || crops.hands;
   if (!target) return;
 
-  if (target.src) imgEl.src = target.src;
-  if (target.alt) imgEl.alt = target.alt;
-  imgEl.style.objectPosition = target.objectPosition || 'center center';
+  applyImageWithFallback(imgEl, target, 'assets/images/placeholder-5x4.svg');
   capEl.textContent = target.caption || '';
 
   document.querySelectorAll('[data-crop-mode]').forEach((btn) => {

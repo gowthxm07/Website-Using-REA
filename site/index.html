@@ -196,6 +196,7 @@
                   alt="Couple hero portrait placeholder (2:3)"
                   width="1080"
                   height="1620"
+                  loading="eager"
                   fetchpriority="high"
                   decoding="async"
                 />
@@ -571,17 +572,17 @@
                   <!-- Subtle Grid Lines -->
                   <path d="M0 55H420M0 110H420M0 165H420M105 0V220M210 0V220M315 0V220" stroke="#E6DEC8" stroke-width="1"/>
                   <!-- Major Approach Road -->
-                  <path d="M28 175C95 168 150 135 215 112C265 94 320 82 385 68" stroke="#D9B5A8" stroke-width="10" stroke-linecap="round"/>
-                  <path d="M28 175C95 168 150 135 215 112C265 94 320 82 385 68" stroke="#465747" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+                  <path data-schematic-road="base" d="M28 175C95 168 150 135 215 112C265 94 320 82 385 68" stroke="#D9B5A8" stroke-width="10" stroke-linecap="round"/>
+                  <path data-schematic-road="dash" d="M28 175C95 168 150 135 215 112C265 94 320 82 385 68" stroke="#465747" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
                   <!-- Origin Node -->
-                  <circle cx="58" cy="171" r="7" fill="#465747"/>
-                  <text x="32" y="198" fill="#302E2A" font-family="Manrope, sans-serif" font-size="11" font-weight="600" data-bind="venue.schematicRoute.originLabel">[TBD: Origin Hub]</text>
+                  <circle id="schematic-origin-dot" cx="58" cy="171" r="7" fill="#465747"/>
+                  <text id="schematic-origin-text" x="32" y="198" fill="#302E2A" font-family="Manrope, sans-serif" font-size="11" font-weight="600" data-bind="venue.schematicRoute.originLabel">[TBD: Origin Hub]</text>
                   <!-- Landmark Node -->
-                  <circle cx="198" cy="118" r="6" fill="#C5A46D"/>
-                  <text x="148" y="142" fill="#302E2A" font-family="Manrope, sans-serif" font-size="10.5" data-bind="venue.schematicRoute.midpointLabel">[TBD: Landmark Rd]</text>
+                  <circle id="schematic-midpoint-dot" cx="198" cy="118" r="6" fill="#C5A46D"/>
+                  <text id="schematic-midpoint-text" x="148" y="146" fill="#302E2A" font-family="Manrope, sans-serif" font-size="10.5" data-bind="venue.schematicRoute.midpointLabel">[TBD: Landmark Rd]</text>
                   <!-- Destination Venue Pin -->
-                  <circle cx="318" cy="82" r="16" fill="rgba(197, 164, 109, 0.25)"/>
-                  <circle cx="318" cy="82" r="8" fill="#465747" stroke="#F8F5EE" stroke-width="2"/>
+                  <circle id="schematic-dest-halo" cx="318" cy="82" r="16" fill="rgba(197, 164, 109, 0.25)"/>
+                  <circle id="schematic-dest-pin" cx="318" cy="82" r="8" fill="#465747" stroke="#F8F5EE" stroke-width="2"/>
                   <rect x="235" y="24" width="160" height="40" rx="8" fill="#302E2A"/>
                   <text x="315" y="42" text-anchor="middle" fill="#F8F5EE" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="600" data-bind="venue.schematicRoute.destinationTitle">[TBD: Venue Hall]</text>
                   <text x="315" y="56" text-anchor="middle" fill="#C5A46D" font-family="Manrope, sans-serif" font-size="9.5" data-bind="venue.schematicRoute.destinationSubtitle">[TBD: Area &middot; City]</text>
@@ -730,6 +731,8 @@
         alt="Primary couple portrait placeholder (2:3)"
         width="1080"
         height="1620"
+        loading="lazy"
+        decoding="async"
       />
     </div>
   </div>

@@ -77,15 +77,82 @@ All replacement assets must be staged into `site/assets/` following these exact 
 | `ICO-01` | `assets/icons/monogram.png` (or `.svg`) | `580 × 580` (or vector SVG) | `1:1` (`1.000`) | Transparent PNG (`< 40 KB`) or SVG (`< 10 KB`) | Dark `#302E2A` monogram initials + botanical wreath on **transparent** background for conic-gradient mask sweep. | **Missing — User Input Required** |
 | `ICO-02` | `assets/icons/favicon.svg` | Vector `64 × 64` viewBox | `1:1` | Inline/external SVG (`< 2 KB`) | Cream circle with gold border and new couple initials. | To be generated in Phase 3 |
 | `VID-01` | `assets/film/couple-walk-alpha.webm` & `.mov` | `708 × 825` | `~0.858` | VP9 alpha `.webm` (`< 2.5 MB`) + HEVC alpha `.mov` (`< 3.5 MB`) | **Optional:** If unavailable for the new couple, set `WEDDING_EVENT.assets.introFilm.enabled = false` in `config.js` so Stage 1 transitions cleanly to Stage 3. | **Missing — Optional User Input** |
-| `SVG-05` | Inline in `index.html` (Scene 06) | `420 × 220` viewBox | `21:11` | Inline SVG (`< 2.5 KB`) | Update station/landmark/hall nodes & labels for new venue; remove `height="auto"`. | Needs new venue route data |
+| `SVG-05` | Inline in `index.html` (`#scene-venue .schematic-map-wrap svg`) & `config.js` (`venue.schematicRoute`) | `420 × 220` viewBox | `21:11` | Inline SVG + config object | SVG path and markers hydrate dynamically from `WEDDING_EVENT.venue.schematicRoute`. | **Placeholder Active (`isConfigured: false`)** |
 
 ---
 
-## 3. Image Optimization & Resolution Guidelines
+## 3. Current Site Asset Inventory & SVG Optimization (Milestone 3E-A)
 
-1. **No Upscaling of Recovered Assets:** The reference photos were already downscaled/compressed to `1080×1620`, `800×1200`, and `1000×800` inside `reference_site_raw.html`; higher-resolution originals do not exist in the deployed bundle.
-2. **Optimization Pipeline for New Photos:**
-   - Convert provided couple photos to **WebP** (`cwebp -q 84` or `sharp`) with optional `<picture>` fallback or modern browser-universal WebP (97%+ support; `.jpg` fallback optional if legacy support required).
-   - Strip EXIF metadata (camera GPS, timestamps) for guest privacy and smaller file sizes.
-   - Maintain exact `width` and `height` HTML attributes on every `<img>` so Cumulative Layout Shift (CLS) remains `0.00`.
-   - Keep `fetchpriority="high"` + `decoding="async"` on `hero-couple.webp`, and `loading="lazy"` on below-the-fold portraits (`IMG-02` through `IMG-07`).
+All existing placeholder and decorative assets in `site/assets/` were audited and optimized via `scripts/optimize_assets.py --optimize-svgs` (stripping XML comments and redundant inter-tag whitespace without altering viewBox or vector geometry):
+
+| File Path | Format | Intrinsic Size / ViewBox | Before | After | Delta | Usage | Type |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `site/assets/icons/favicon.svg` | SVG | `0 0 64 64` | 423 B | 396 B | -27 B (6.4%) | Browser `<link rel="icon">` | Replaceable with couple monogram favicon |
+| `site/assets/icons/monogram-placeholder.svg` | SVG | `0 0 580 580` | 749 B | 737 B | -12 B (1.6%) | `#monogram-intro` conic-mask drawing target (`monogramFallback`) | Replaceable (`ICO-01`) |
+| `site/assets/images/placeholder-2x3.svg` | SVG | `0 0 800 1200` | 795 B | 777 B | -18 B (2.3%) | Fallback & placeholder for `IMG-01`..`IMG-04` (`heroPortrait`, `groomPortrait`, `bridePortrait`, `couplePrimaryPortrait`) | Replaceable neutral wireframe |
+| `site/assets/images/placeholder-5x4.svg` | SVG | `0 0 1000 800` | 613 B | 598 B | -15 B (2.4%) | Fallback & placeholder for `IMG-05`..`IMG-07` (`galleryCrops.{hands,closeup,rings}`) | Replaceable neutral wireframe |
+| Inline SVGs in `index.html` | Inline SVG | Various (`18–420` px) | Embedded | Embedded | — | Top/bottom dividers, wax seal, Scene 02 lotus/kalash/lamps, Scene 06 schematic map, UI icons | Functional/Decorative (Scene 06 route hydrated by `config.js`) |
+
+---
+
+## 4. Image Optimization Pipeline & Replacement Guide (`scripts/optimize_assets.py`)
+
+When the new couple's photographs arrive, convert and stage them cleanly using `scripts/optimize_assets.py` (backed by **Pillow 11.3.0** with WebP and AVIF support verified):
+
+1. **Stage Raw Source Files:** Place source `.jpg`, `.jpeg`, `.png`, or `.webp` photos in a temporary folder outside `site/` named by target stem:
+   - `hero-couple.*` -> `1080 × 1620` (`2:3`, quality `84`, `< 180 KB`)
+   - `groom-portrait.*` -> `800 × 1200` (`2:3`, quality `82`, `< 100 KB`)
+   - `bride-portrait.*` -> `800 × 1200` (`2:3`, quality `82`, `< 100 KB`)
+   - `couple-primary.*` -> `1080 × 1620` (`2:3`, quality `85`, `< 180 KB`)
+   - `detail-hands.*` -> `1000 × 800` (`5:4`, quality `82`, `< 80 KB`)
+   - `detail-closeup.*` -> `1000 × 800` (`5:4`, quality `82`, `< 90 KB`)
+   - `detail-rings.*` -> `1000 × 800` (`5:4`, quality `82`, `< 80 KB`)
+2. **Run Pipeline:**
+   ```powershell
+   python scripts/optimize_assets.py --optimize-photos <source_dir>
+   # Optional: also emit AVIF copies alongside WebP:
+   python scripts/optimize_assets.py --optimize-photos <source_dir> --avif
+   ```
+   The script automatically:
+   - Applies EXIF orientation (`ImageOps.exif_transpose`) and converts pixel data to clean RGB, stripping all camera EXIF/GPS metadata.
+   - Crops and resamples using LANCZOS (`centering=(0.5, 0.25)` for portrait `2:3` frames to protect headroom, `(0.5, 0.5)` for `5:4` landscape crops).
+   - Writes optimized `.webp` outputs directly to `site/assets/images/`.
+3. **Update `site/js/config.js`:** Update `WEDDING_EVENT.assets.*.src`, meaningful `alt` text, and tune `objectPosition` (e.g., `'center 18%'`) after visual check in desktop/mobile views. Keep `fallbackSrc` pointing to the matching neutral SVG placeholder so broken URLs never show broken-image icons.
+
+---
+
+## 5. Image Loading & Graceful Error Fallback Architecture
+
+- **Explicit Intrinsic Dimensions:** Every `<img>` keeps exact HTML `width` and `height` attributes paired with CSS `aspect-ratio` (`2 / 3` or `5 / 4`) to maintain zero layout shift (`CLS = 0.00`).
+- **Eager vs Lazy Loading:**
+  - Hero portrait (`#hero-photo-mask img`): `loading="eager"`, `fetchpriority="high"`, `decoding="async"` so LCP is prioritized as soon as Stage 3 begins.
+  - Below-the-fold portraits (`.couple-arch-card img`, `#primary-couple-img`, `#secondary-crop-img`, `#portrait-lightbox-modal img`): `loading="lazy"`, `decoding="async"`.
+- **Automatic Fallback Handling (`site/js/hydrate.js` & `site/js/interactions.js`):**
+  - `applyImageWithFallback(img, assetConfig, defaultFallback)` attaches a one-shot `error` listener (`dataset.fallbackApplied`) before assigning `src`. If any configured photo fails to load at runtime, the image gracefully reverts to `assetConfig.fallbackSrc` (or the ratio-matched SVG placeholder) without infinite error loops.
+
+---
+
+## 6. Monogram & Venue Schematic Replacement Specifications
+
+### A. Couple Monogram (`ICO-01` & `ICO-02`)
+- **Overlay Animation Contract:** `motion.js` reveals `#monogram-reveal` using a clockwise `conic-gradient` CSS mask sweep (`--reveal-angle` -> `360deg` via `.is-drawing`), followed by `.monogram-stage.is-zooming`.
+- **Artwork Requirements:** Provide `site/assets/icons/monogram.png` (`580 × 580`, transparent background, dark `#302E2A` / `#2A2622` artwork) or `site/assets/icons/monogram.svg` (`viewBox="0 0 580 580"`).
+- **Config Wiring:** Set `WEDDING_EVENT.assets.monogramImage` in `site/js/config.js` while leaving `monogramFallback: 'assets/icons/monogram-placeholder.svg'`. Also regenerate `site/assets/icons/favicon.svg` with the couple's initials.
+
+### B. Customizable Venue Route Schematic (`SVG-05`)
+Scene 06 renders an inline `420 × 220` route illustration whose labels, path geometry, and marker positions are driven by `WEDDING_EVENT.venue.schematicRoute` in `site/js/config.js` (applied by `hydrateSchematicRoute()` in `site/js/hydrate.js`):
+- `isConfigured`: Set `true` once real approach route data is entered.
+- `ariaLabel`: Accessible route summary on `#scene-venue .schematic-map-wrap svg`.
+- `roadPathD`: SVG `<path d="...">` string for `[data-schematic-road]` (maintains animated `stroke-dashoffset` scroll-draw).
+- `originLabel` + `originPoint` (`cx`, `cy`, `labelX`, `labelY`): Updates `#schematic-origin-dot` and `#schematic-origin-label`.
+- `midpointLabel` + `midpointPoint` (`cx`, `cy`, `labelX`, `labelY`): Updates `#schematic-midpoint-dot` and `#schematic-midpoint-text`.
+- `destinationTitle`, `destinationSubtitle`, + `destinationPoint` (`cx`, `cy`): Updates `#schematic-dest-ring`, `#schematic-dest-dot`, `#schematic-destination-title`, and `#schematic-destination-subtitle`.
+
+---
+
+## 7. Intro Walking Film Specification (`VID-01`)
+- **Current State:** `WEDDING_EVENT.assets.introFilm.enabled = false` (no film supplied yet; Stage 1 monogram cleanly hands off to Stage 3 hero reveal without requesting missing media files).
+- **When Supplied:** Stage transparent-background `708 × 825` (`~0.858`) couple walking footage in `site/assets/film/`:
+  - `couple-walk-alpha.webm`: VP9 with alpha channel (`yuva420p`), target `< 2.5 MB`.
+  - `couple-walk-alpha.mov`: HEVC (`hvc1`) with alpha for Safari/iOS, target `< 3.5 MB`.
+  - Flip `WEDDING_EVENT.assets.introFilm.enabled = true` in `site/js/config.js`.

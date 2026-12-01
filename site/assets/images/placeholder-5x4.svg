@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" fill="none">
-  <rect width="1000" height="800" fill="#E7DFCE" />
-  <rect x="28" y="28" width="944" height="744" rx="14" stroke="#C5A46D" stroke-opacity="0.42" stroke-width="2" />
-  <circle cx="468" cy="365" r="64" stroke="#465747" stroke-opacity="0.45" stroke-width="2" />
-  <circle cx="532" cy="365" r="64" stroke="#C5A46D" stroke-opacity="0.65" stroke-width="2" />
-  <text x="500" y="510" text-anchor="middle" fill="#302E2A" fill-opacity="0.52" font-family="Georgia, serif" font-size="24" letter-spacing="4">DETAIL PLACEHOLDER · 5:4</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" fill="none"><rect width="1000" height="800" fill="#E7DFCE" /><rect x="28" y="28" width="944" height="744" rx="14" stroke="#C5A46D" stroke-opacity="0.42" stroke-width="2" /><circle cx="468" cy="365" r="64" stroke="#465747" stroke-opacity="0.45" stroke-width="2" /><circle cx="532" cy="365" r="64" stroke="#C5A46D" stroke-opacity="0.65" stroke-width="2" /><text x="500" y="510" text-anchor="middle" fill="#302E2A" fill-opacity="0.52" font-family="Georgia, serif" font-size="24" letter-spacing="4">DETAIL PLACEHOLDER · 5:4</text></svg>
