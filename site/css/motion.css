@@ -1,0 +1,223 @@
+/* ==========================================================================
+   MOTION CHOREOGRAPHY, OPENING SEQUENCE & ACCESSIBILITY SAFEGUARDS
+   ========================================================================== */
+
+/* 1. Monogram Conic-Gradient Sweep Reveal (Stage 1 & Scene 01 / 08) */
+html.kv-anim .kv-monogram {
+  opacity: 0;
+  -webkit-mask: conic-gradient(from -90deg, #000 var(--kv-sweep), transparent calc(var(--kv-sweep) + 24deg));
+  mask: conic-gradient(from -90deg, #000 var(--kv-sweep), transparent calc(var(--kv-sweep) + 24deg));
+}
+
+html.kv-anim .kv-monogram.is-drawing {
+  animation:
+    kvDraw 2s cubic-bezier(0.55, 0.05, 0.25, 1) forwards,
+    kvRise 1.1s var(--ease-out-expo) forwards;
+}
+
+@keyframes kvDraw {
+  to {
+    --kv-sweep: 400deg;
+  }
+}
+
+@keyframes kvRise {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html.kv-anim .kv-intro-date {
+  opacity: 0;
+  animation: kvFadeUp 0.9s var(--ease-out-expo) 1.35s forwards;
+}
+
+@keyframes kvFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Stage 3 — Main Invitation Content Rise */
+@keyframes kvContentRise {
+  from {
+    opacity: 0;
+    transform: translateY(90px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.kv-revealing .site-header {
+  animation: kvContentRise 1s var(--ease-out-expo) 0.35s both;
+}
+
+html.kv-revealing .hero-stationery-frame {
+  animation: kvContentRise 1.25s var(--ease-out-expo) 0.2s both;
+}
+
+/* 3. Hero Scroll Indicator Pulse */
+.scroll-line-pulse {
+  top: 0;
+  animation: scrollPulseLoop 2.2s infinite ease-in-out;
+}
+
+@keyframes scrollPulseLoop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+/* 4. IntersectionObserver Entrance Reveals */
+.reveal-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.46s var(--ease-out-expo), transform 0.46s var(--ease-out-expo);
+}
+
+html.js-motion-ready .reveal-item:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+/* 5. Split-Word Masked Heading Reveals */
+.word-mask-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+.word-mask-inner {
+  display: inline-block;
+}
+
+/* 6. Interactive 3D Perspective Cards & Ornamental Rules */
+.tilt-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease;
+}
+
+.ornamental-rule-line {
+  transform-origin: center center;
+}
+
+/* 7. Restrained Interactive UI Transitions (Drawer, Lightbox, Toast) */
+@keyframes drawerDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-nav-drawer.open {
+  animation: drawerDropIn 0.24s var(--ease-out-expo) both;
+}
+
+@keyframes modalBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-backdrop.open {
+  animation: modalBackdropFade 0.22s ease-out both;
+}
+
+.modal-backdrop.open .lightbox-dialog-card {
+  animation: modalCardPop 0.28s var(--ease-out-expo) both;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-notification.show {
+  animation: toastSlideUp 0.26s var(--ease-out-expo) both;
+}
+
+/* 8. Accessibility: Reduced Motion Safeguards */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.kv-revealing .site-header,
+  html.kv-revealing .hero-stationery-frame {
+    animation: none !important;
+  }
+
+  html.kv-anim .kv-monogram {
+    opacity: 1 !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
+
+  html.kv-anim .kv-intro-date {
+    opacity: 1 !important;
+  }
+
+  html.js-motion-ready .reveal-item:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .scroll-line-pulse {
+    animation: none !important;
+    top: 25%;
+  }
+}

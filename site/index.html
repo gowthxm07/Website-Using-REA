@@ -22,8 +22,9 @@
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/global-overlays.css" />
   <link rel="stylesheet" href="css/scenes.css" />
+  <link rel="stylesheet" href="css/motion.css" />
 
-  <!-- GSAP 3.12.5, ScrollTrigger 3.12.5 & Lenis 1.1.18 (Deferred for Milestone 3D) -->
+  <!-- GSAP 3.12.5, ScrollTrigger 3.12.5 & Lenis 1.1.18 (Deferred) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
@@ -32,14 +33,20 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <!-- Opening Monogram Intro Overlay (Activated in Milestone 3D) -->
+  <script>
+    // Start the monogram intro before first paint (skipped for reduced motion).
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('kv-anim', 'kv-intro');
+    }
+  </script>
+  <!-- Opening Monogram Intro Overlay -->
   <div id="kv-intro" class="kv-intro-overlay" aria-hidden="true">
     <div class="kv-monogram"></div>
     <p class="kv-intro-date" data-bind="event.spacedDate">[TBD: DD &middot; MM &middot; YYYY]</p>
   </div>
 
-  <!-- Opening Walking Film Overlay (Activated in Milestone 3D when enabled) -->
-  <div id="kv-film" class="kv-film-overlay" aria-hidden="true">
+  <!-- Opening Walking Film Overlay (Activated when introFilm.enabled is true) -->
+  <div id="kv-film" class="kv-film-overlay">
     <video
       id="kv-film-video"
       muted
