@@ -67,17 +67,17 @@ All replacement assets must be staged into `site/assets/` following these exact 
 
 | Slot ID | Target Path | Required Dimensions (Min) | Required Aspect Ratio | Recommended Format & Budget | Framing & Cropping Notes | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `IMG-01` | `assets/images/hero-couple.webp` (+ `.jpg` fallback) | `1080 × 1620` (portrait) | `2:3` (`0.667`) | WebP (q=82–85, `< 180 KB`) | Headroom above couple's heads so `.hero-arch-mask` curved top doesn't crop faces (`object-position` tunable in `config.js`). | **Missing — User Input Required** |
-| `IMG-02` | `assets/images/groom-portrait.webp` | `800 × 1200` (portrait) | `2:3` (`0.667`) | WebP (q=82, `< 100 KB`) | Full/three-quarter solo portrait of new Groom. | **Missing — User Input Required** |
-| `IMG-03` | `assets/images/bride-portrait.webp` | `800 × 1200` (portrait) | `2:3` (`0.667`) | WebP (q=82, `< 100 KB`) | Full/three-quarter solo portrait of new Bride. | **Missing — User Input Required** |
-| `IMG-04` | `assets/images/couple-primary.webp` | `1080 × 1620` (portrait) | `2:3` (`0.667`) | WebP (q=85, `< 180 KB`) | Reused in both Scene 03 main portrait & Lightbox Modal (eliminates reference duplication). | **Missing — User Input Required** |
-| `IMG-05` | `assets/images/detail-hands.webp` | `1000 × 800` (landscape) | `5:4` (`1.250`) | WebP (q=82, `< 80 KB`) | Reused for initial `#secondary-crop-img` and `galleryCrops.hands`. | **Missing — User Input Required** |
-| `IMG-06` | `assets/images/detail-closeup.webp` | `1000 × 800` (landscape) | `5:4` (`1.250`) | WebP (q=82, `< 90 KB`) | Close-up couple portrait (`Together` tab). | **Missing — User Input Required** |
-| `IMG-07` | `assets/images/detail-rings.webp` | `1000 × 800` (landscape) | `5:4` (`1.250`) | WebP (q=82, `< 80 KB`) | Rings / jewelry macro (`The Rings` tab). | **Missing — User Input Required** |
-| `ICO-01` | `assets/icons/monogram.png` (or `.svg`) | `580 × 580` (or vector SVG) | `1:1` (`1.000`) | Transparent PNG (`< 40 KB`) or SVG (`< 10 KB`) | Dark `#302E2A` monogram initials + botanical wreath on **transparent** background for conic-gradient mask sweep. | **Missing — User Input Required** |
-| `ICO-02` | `assets/icons/favicon.svg` | Vector `64 × 64` viewBox | `1:1` | Inline/external SVG (`< 2 KB`) | Cream circle with gold border and new couple initials. | To be generated in Phase 3 |
-| `VID-01` | `assets/film/couple-walk-alpha.webm` & `.mov` | `708 × 825` | `~0.858` | VP9 alpha `.webm` (`< 2.5 MB`) + HEVC alpha `.mov` (`< 3.5 MB`) | **Optional:** If unavailable for the new couple, set `WEDDING_EVENT.assets.introFilm.enabled = false` in `config.js` so Stage 1 transitions cleanly to Stage 3. | **Missing — Optional User Input** |
-| `SVG-05` | Inline in `index.html` (`#scene-venue .schematic-map-wrap svg`) & `config.js` (`venue.schematicRoute`) | `420 × 220` viewBox | `21:11` | Inline SVG + config object | SVG path and markers hydrate dynamically from `WEDDING_EVENT.venue.schematicRoute`. | **Placeholder Active (`isConfigured: false`)** |
+| `IMG-01` | `assets/images/hero-couple.webp` (`WEDDING_EVENT.assets.heroPortrait.src`) | `1080 × 1620` (portrait) | `2:3` (`0.667`) | WebP (q=82–85, `< 180 KB`) | Headroom above couple's heads so `.hero-arch-mask` curved top doesn't crop faces (`object-position` tunable in `config.js`). | **Reserved Blank (`src: ''`, Waiting on Final Photos)** |
+| `IMG-02` | `assets/images/groom-portrait.webp` (`WEDDING_EVENT.assets.groomPortrait.src`) | `800 × 1200` (portrait) | `2:3` (`0.667`) | WebP (q=82, `< 100 KB`) | Solo portrait of Praveen Sengodan. | **Reserved Blank (`src: ''`, Waiting on Final Photos)** |
+| `IMG-03` | `assets/images/bride-portrait.webp` (`WEDDING_EVENT.assets.bridePortrait.src`) | `800 × 1200` (portrait) | `2:3` (`0.667`) | WebP (q=82, `< 100 KB`) | Solo portrait of Swathi Nachimuthu. | **Reserved Blank (`src: ''`, Waiting on Final Photos)** |
+| `IMG-04` | `assets/images/couple-primary.webp` (`WEDDING_EVENT.assets.couplePrimaryPortrait.src`) | `1080 × 1620` (portrait) | `2:3` (`0.667`) | WebP (q=85, `< 180 KB`) | Reused in both Scene 03 main portrait & Lightbox Modal (`#btn-inspect-portrait` unlocks automatically when `src` is populated). | **Reserved Blank (`src: ''`, Waiting on Final Photos)** |
+| `IMG-05` | `assets/images/detail-hands.webp` (`WEDDING_EVENT.assets.galleryCrops.hands.src`) | `1000 × 800` (landscape) | `5:4` (`1.250`) | WebP (q=82, `< 80 KB`) | Scene 03 detail crop tab 1 (`Moment I`). | **Reserved Blank (`src: ''`, Waiting on Final Photos)** |
+| `IMG-06` | `assets/images/detail-closeup.webp` (`WEDDING_EVENT.assets.galleryCrops.closeup.src`) | `1000 × 800` (landscape) | `5:4` (`1.250`) | WebP (q=82, `< 90 KB`) | Scene 03 detail crop tab 2 (`Moment II`). | **Reserved Blank (`src: ''`, Waiting on Final Photos)** |
+| `IMG-07` | `assets/images/detail-rings.webp` (`WEDDING_EVENT.assets.galleryCrops.rings.src`) | `1000 × 800` (landscape) | `5:4` (`1.250`) | WebP (q=82, `< 80 KB`) | Scene 03 detail crop tab 3 (`Moment III`). | **Reserved Blank (`src: ''`, Waiting on Final Photos)** |
+| `ICO-01` | `assets/icons/ps-logo.png` (from `D:\Marriage\logo.png`) | `325 × 231` | `1.407` | Transparent PNG (`30,509 B`, `-66.3%`) | Derived cleanly from `D:\Marriage\logo.png` (original untouched) with cream matte removed for seamless parchment composition across `#kv-intro`, hero, closing, header crest, floating seal, and favicon. | **Integrated (Milestone 3E-B)** |
+| `ICO-02` | `<link rel="icon" href="assets/icons/ps-logo.png">` | `325 × 231` | `1.407` | Transparent PNG | Uses official `ps-logo.png` directly without recreated initials. | **Integrated (Milestone 3E-B)** |
+| `VID-01` | `assets/film/praveen-swathi-walking-film.webm` & `.mp4` | `708 × 825` (`.mp4`: `708 × 826`) | `~0.858` | VP9 alpha `.webm` (`431,171 B`) + H.264 `.mp4` (`181,407 B`) | Original 4.00s, 30 fps anonymous South Indian bridal silhouette walk sequence (`introFilm.enabled = true`). | **Integrated (Milestone 3E-B)** |
+| `SVG-05` | Inline in `index.html` (`.schematic-map-canvas svg`) & `config.js` (`venue.schematicRoute`) | `420 × 220` viewBox | `21:11` | Inline SVG + config object | Hydrated for **Karur → NH 44 · Malaikovilur → Nalam Mahal** (`Approx. 19.8 km · ~26 mins`). | **Configured (`isConfigured: true`)** |
 
 ---
 
@@ -151,8 +151,10 @@ Scene 06 renders an inline `420 × 220` route illustration whose labels, path ge
 ---
 
 ## 7. Intro Walking Film Specification (`VID-01`)
-- **Current State:** `WEDDING_EVENT.assets.introFilm.enabled = false` (no film supplied yet; Stage 1 monogram cleanly hands off to Stage 3 hero reveal without requesting missing media files).
-- **When Supplied:** Stage transparent-background `708 × 825` (`~0.858`) couple walking footage in `site/assets/film/`:
-  - `couple-walk-alpha.webm`: VP9 with alpha channel (`yuva420p`), target `< 2.5 MB`.
-  - `couple-walk-alpha.mov`: HEVC (`hvc1`) with alpha for Safari/iOS, target `< 3.5 MB`.
-  - Flip `WEDDING_EVENT.assets.introFilm.enabled = true` in `site/js/config.js`.
+- **Current State (Milestone 3E-B):** `WEDDING_EVENT.assets.introFilm.enabled = true` (Stage 1 monogram transitions into Stage 2 walking film, then slides upward into Stage 3 hero reveal).
+- **Stage 2 Media Files (`site/assets/film/`):**
+  - `praveen-swathi-walking-film.webm`: `708 × 825`, 30 fps, `4.00s`, VP9 with alpha channel (`yuva420p`), `431,171 B` (`421.1 KiB`), audio omitted (`muted`).
+  - `praveen-swathi-walking-film.mp4`: `708 × 826`, 30 fps, `4.00s`, H.264 (`yuv420p`, `+faststart`) parchment-composited fallback, `181,407 B` (`177.2 KiB`).
+- **How to Drop In Future Engagement Photographs (`IMG-01`..`IMG-07`):**
+  1. Stage high-resolution photographs named `hero-couple.*`, `groom-portrait.*`, `bride-portrait.*`, `couple-primary.*`, `detail-hands.*`, `detail-closeup.*`, and `detail-rings.*` in a temporary directory and run `python scripts/optimize_assets.py --optimize-photos <dir>`.
+  2. Set `src` (and optional `fallbackSrc` / `objectPosition` / `alt`) for each slot in `WEDDING_EVENT.assets` inside [config.js](file:///d:/Marriage/site/js/config.js). Empty frames automatically unhide their `<img>` elements and unlock `#btn-inspect-portrait` + `#portrait-lightbox-modal` without changing layout or animation code.

@@ -106,7 +106,7 @@ function attachFilmSources(video, introFilmConfig) {
   if (introFilmConfig.height) video.height = introFilmConfig.height;
 
   const sources = [];
-  // Order matters: HEVC alpha MOV first for Safari/iOS, VP9 WebM second for Chromium/Firefox
+  // Order: optional HEVC alpha MOV (Safari), VP9 alpha WebM (Chromium/Firefox), H.264 MP4 fallback
   if (introFilmConfig.movSrc) {
     const mov = document.createElement('source');
     mov.src = introFilmConfig.movSrc;
@@ -120,6 +120,13 @@ function attachFilmSources(video, introFilmConfig) {
     webm.type = 'video/webm';
     video.appendChild(webm);
     sources.push(webm);
+  }
+  if (introFilmConfig.mp4Src) {
+    const mp4 = document.createElement('source');
+    mp4.src = introFilmConfig.mp4Src;
+    mp4.type = 'video/mp4';
+    video.appendChild(mp4);
+    sources.push(mp4);
   }
 
   return sources.length ? sources[sources.length - 1] : null;

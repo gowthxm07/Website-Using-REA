@@ -1,8 +1,10 @@
 /**
- * DOM Hydration Module (Milestone 3E-A Enhanced)
- * Populates static text, attributes, image sources with graceful fallbacks,
- * custom monogram artwork with fallback, and customizable Scene 06 schematic
- * from the single-source-of-truth WEDDING_EVENT configuration object.
+ * DOM Hydration Module (Milestone 3E-B)
+ * Single-source-of-truth population from WEDDING_EVENT:
+ * - Official PS logo monogram, empty-state reserved photo frames,
+ * - Independent Wedding Ceremony & Reception schedules,
+ * - English-only toggle suppression & disabled guest banner,
+ * - Nalam Mahal venue details, schematic route, and family cards.
  */
 
 function isPlaceholderValue(val) {
@@ -16,18 +18,49 @@ function setText(selector, value) {
   });
 }
 
-export function applyImageWithFallback(img, assetConfig, defaultFallback = 'assets/images/placeholder-2x3.svg') {
+function getPhotoFrameContainer(img) {
+  return img.closest(
+    '.hero-arch-mask, .person-portrait-slot, .couple-clip-frame, .detail-crop-viewport, .lightbox-dialog-card'
+  );
+}
+
+export function applyImageWithFallback(img, assetConfig, defaultFallback = '') {
   if (!img || !assetConfig) return;
-  const fallback = assetConfig.fallbackSrc || defaultFallback;
+  const primarySrc = typeof assetConfig.src === 'string' ? assetConfig.src.trim() : '';
+  const fallback = typeof assetConfig.fallbackSrc === 'string' && assetConfig.fallbackSrc.trim()
+    ? assetConfig.fallbackSrc.trim()
+    : defaultFallback;
+  const frame = getPhotoFrameContainer(img);
+
+  if (!primarySrc && !fallback) {
+    img.removeAttribute('src');
+    img.hidden = true;
+    img.setAttribute('aria-hidden', 'true');
+    if (frame) {
+      frame.classList.add('is-photo-empty');
+      if (assetConfig.alt && frame.hasAttribute('aria-label')) {
+        frame.setAttribute('aria-label', `${assetConfig.alt} (reserved frame)`);
+      }
+    }
+    return;
+  }
+
+  img.hidden = false;
+  img.removeAttribute('aria-hidden');
+  if (frame) frame.classList.remove('is-photo-empty');
 
   if (img.dataset.fallbackBound !== 'true') {
     img.dataset.fallbackBound = 'true';
     img.addEventListener('error', () => {
       if (img.dataset.fallbackApplied === 'true') return;
       const targetFallback = img.dataset.fallbackSrc || defaultFallback;
+      img.dataset.fallbackApplied = 'true';
       if (targetFallback && img.getAttribute('src') !== targetFallback) {
-        img.dataset.fallbackApplied = 'true';
         img.src = targetFallback;
+      } else {
+        img.removeAttribute('src');
+        img.hidden = true;
+        if (frame) frame.classList.add('is-photo-empty');
       }
     });
   }
@@ -35,7 +68,7 @@ export function applyImageWithFallback(img, assetConfig, defaultFallback = 'asse
   img.dataset.fallbackApplied = 'false';
   img.dataset.fallbackSrc = fallback;
 
-  if (assetConfig.src) img.src = assetConfig.src;
+  img.src = primarySrc || fallback;
   if (assetConfig.alt) img.alt = assetConfig.alt;
   if (assetConfig.width) img.width = assetConfig.width;
   if (assetConfig.height) img.height = assetConfig.height;
@@ -44,7 +77,7 @@ export function applyImageWithFallback(img, assetConfig, defaultFallback = 'asse
   }
 }
 
-function setImage(selector, assetConfig, defaultFallback) {
+function setImage(selector, assetConfig, defaultFallback = '') {
   if (!assetConfig) return;
   document.querySelectorAll(selector).forEach((img) => {
     applyImageWithFallback(img, assetConfig, defaultFallback);
@@ -63,19 +96,36 @@ function renderFamilyMembers(selector, members) {
   });
 }
 
+function hydrateResidenceBox(selector, value) {
+  const span = document.querySelector(selector);
+  if (!span) return;
+  const box = span.closest('.family-residence-box');
+  if (typeof value === 'string' && value.trim()) {
+    span.textContent = value.trim();
+    if (box) box.hidden = false;
+  } else if (box) {
+    span.textContent = '';
+    box.hidden = true;
+  }
+}
+
 function hydrateMonogram(assets, couple) {
-  const primary = assets?.monogramImage;
-  const fallback = assets?.monogramFallback || 'assets/icons/monogram-placeholder.svg';
+  const primary = assets?.monogramImage || 'assets/icons/ps-logo.png';
+  const fallback = assets?.monogramFallback || primary;
 
   const label = !isPlaceholderValue(couple?.combinedShort)
-    ? `${couple.combinedShort} monogram`
-    : 'Couple monogram';
+    ? `${couple.combinedShort} wedding monogram`
+    : 'Wedding monogram';
   document.querySelectorAll('.hero-monogram, .closing-monogram').forEach((el) => {
     el.setAttribute('aria-label', label);
   });
 
+  document.querySelectorAll('.nav-monogram-badge img, .hero-kv-floating-seal img').forEach((img) => {
+    img.src = primary;
+  });
+
   if (!primary || primary === fallback) {
-    document.documentElement.style.setProperty('--monogram-image', `url("../${fallback}")`);
+    document.documentElement.style.setProperty('--monogram-image', `url("../${primary}")`);
     return;
   }
 
@@ -114,6 +164,7 @@ function hydrateSchematicRoute(venue) {
   setText('[data-bind="venue.schematicRoute.midpointLabel"]', route.midpointLabel);
   setText('[data-bind="venue.schematicRoute.destinationTitle"]', route.destinationTitle);
   setText('[data-bind="venue.schematicRoute.destinationSubtitle"]', route.destinationSubtitle);
+  setText('[data-bind="venue.schematicRoute.travelNote"]', route.travelNote);
 
   const mapCanvas = document.querySelector('.schematic-map-canvas');
   if (mapCanvas && route.ariaLabel) {
@@ -168,7 +219,7 @@ function hydrateSchematicRoute(venue) {
 
 export function hydrateEventContent(eventConfig) {
   if (!eventConfig) return;
-  const { couple, event, copy, venue, families, assets } = eventConfig;
+  const { features, couple, event, reception, copy, venue, families, assets } = eventConfig;
 
   // Document metadata
   if (event?.pageTitle) document.title = event.pageTitle;
@@ -179,6 +230,23 @@ export function hydrateEventContent(eventConfig) {
 
   hydrateMonogram(assets, couple);
 
+  // Feature flags: English-only & disabled personalized greeting
+  if (features?.englishOnly) {
+    document
+      .querySelectorAll('#scene2-tamil-panel, .tamil-toggle-wrap, .venue-tamil-pill, .family-side-tamil')
+      .forEach((el) => {
+        el.hidden = true;
+        el.setAttribute('aria-hidden', 'true');
+      });
+  }
+
+  const guestBanner = document.getElementById('guest-personal-banner');
+  if (guestBanner && features?.guestGreetingEnabled === false) {
+    guestBanner.classList.remove('visible');
+    guestBanner.hidden = true;
+    guestBanner.setAttribute('aria-hidden', 'true');
+  }
+
   // Couple & header bindings
   setText('[data-bind="couple.monogramText"]', couple?.monogramText);
   setText('[data-bind="couple.combinedShort"]', couple?.combinedShort);
@@ -187,31 +255,35 @@ export function hydrateEventContent(eventConfig) {
   setText('[data-bind="couple.groomFull"]', couple?.groomFull);
   setText('[data-bind="couple.brideFull"]', couple?.brideFull);
 
-  // Event & date bindings
+  // Event (Wedding Ceremony) & Reception schedule bindings
   setText('[data-bind="event.typeLabel"]', event?.typeLabel);
+  setText('[data-bind="event.ceremonyTitle"]', event?.ceremonyTitle || 'Wedding Ceremony');
   setText('[data-bind="event.dateAndCity"]', `${event?.compactDate} · ${event?.cityShort}`);
   setText('[data-bind="event.spacedDate"]', event?.spacedDate);
   setText('[data-bind="event.weekdayLabel"]', event?.weekdayLabel);
   setText('[data-bind="event.dayNumber"]', event?.dayNumber);
   setText('[data-bind="event.monthYearLabel"]', event?.monthYearLabel);
-  setText('[data-bind="event.timeRangeDisplay"]', event?.timeRangeDisplay);
+  setText('[data-bind="event.timeRangeDisplay"]', `${event?.timeRangeDisplay} ${event?.timeZoneLabel || 'IST'}`);
   setText('[data-bind="event.venueBtnLabel"]', `${venue?.name} · ${event?.cityShort}`);
   setText(
     '[data-bind="event.tzCaptionDate"]',
-    `${event?.weekdayLabel}, ${event?.compactDate}, ${event?.timeRangeDisplay} ${event?.timeZoneLabel}`
+    `Wedding ${event?.weekdayLabel}, ${event?.compactDate} · ${event?.timeRangeDisplay} ${event?.timeZoneLabel}`
   );
   setText('[data-bind="event.venueDateLine"]', `${event?.weekdayLabel}, ${event?.compactDate}`);
   setText('[data-bind="event.venueTimeLine"]', `${event?.timeRangeDisplay} ${event?.timeZoneLabel}`);
 
+  if (reception) {
+    setText('[data-bind="reception.title"]', reception.title);
+    setText('[data-bind="reception.dateLine"]', `${reception.weekdayLabel}, ${reception.compactDate}`);
+    setText('[data-bind="reception.timeLine"]', `${reception.timeRangeDisplay} ${reception.timeZoneLabel}`);
+    setText('[data-bind="reception.venueName"]', reception.venueName);
+  }
+
   // Copy bindings
-  setText('[data-bind="copy.heroGuestPrefix"]', copy?.heroGuestPrefix);
-  setText('[data-bind="copy.heroDefaultGuest"]', copy?.heroDefaultGuest);
   setText('[data-bind="copy.scene2Eyebrow"]', copy?.scene2Eyebrow);
   setText('[data-bind="copy.scene2Heading"]', copy?.scene2Heading);
   setText('[data-bind="copy.scene2LeadQuote"]', copy?.scene2LeadQuote);
   setText('[data-bind="copy.scene2BodyQuote"]', copy?.scene2BodyQuote);
-  setText('[data-bind="copy.tamilHeader"]', copy?.tamilHeader);
-  setText('[data-bind="copy.tamilBodyTemplate"]', copy?.tamilBodyTemplate);
   setText('[data-bind="copy.scene3Eyebrow"]', copy?.scene3Eyebrow);
   setText('[data-bind="copy.scene3StoryEyebrow"]', copy?.scene3StoryEyebrow);
   setText('[data-bind="copy.scene3StoryQuote"]', copy?.scene3StoryQuote);
@@ -224,10 +296,10 @@ export function hydrateEventContent(eventConfig) {
   setText('[data-bind="copy.footerLine"]', copy?.footerLine);
 
   // Venue & Google Maps bindings
-  setText('[data-bind="venue.tamilNameLine"]', venue?.tamilNameLine);
   setText('[data-bind="venue.name"]', venue?.name);
   setText('[data-bind="venue.shortLocation"]', venue?.shortLocation);
   setText('[data-bind="venue.landmark"]', venue?.landmark);
+  setText('[data-bind="venue.accessNotes"]', venue?.accessNotes);
   setText('[data-bind="venue.pinLabel"]', venue?.pinLabel);
 
   const mapsHref = resolveGoogleMapsUrl(venue);
@@ -241,21 +313,26 @@ export function hydrateEventContent(eventConfig) {
   setText('[data-bind="families.eyebrow"]', families?.eyebrow);
   setText('[data-bind="families.heading"]', families?.heading);
   setText('[data-bind="families.groomSide.title"]', families?.groomSide?.title);
-  setText('[data-bind="families.groomSide.tamilTitle"]', families?.groomSide?.tamilTitle);
-  setText('[data-bind="families.groomSide.residence"]', families?.groomSide?.residence);
+  hydrateResidenceBox('[data-bind="families.groomSide.residence"]', families?.groomSide?.residence);
   renderFamilyMembers('[data-bind-list="families.groomSide.members"]', families?.groomSide?.members);
 
   setText('[data-bind="families.brideSide.title"]', families?.brideSide?.title);
-  setText('[data-bind="families.brideSide.tamilTitle"]', families?.brideSide?.tamilTitle);
-  setText('[data-bind="families.brideSide.residence"]', families?.brideSide?.residence);
+  hydrateResidenceBox('[data-bind="families.brideSide.residence"]', families?.brideSide?.residence);
   renderFamilyMembers('[data-bind-list="families.brideSide.members"]', families?.brideSide?.members);
 
-  // Images & Lightbox bindings (with fallback protection)
-  setImage('[data-bind-img="heroPortrait"]', assets?.heroPortrait, 'assets/images/placeholder-2x3.svg');
-  setImage('[data-bind-img="groomPortrait"]', assets?.groomPortrait, 'assets/images/placeholder-2x3.svg');
-  setImage('[data-bind-img="bridePortrait"]', assets?.bridePortrait, 'assets/images/placeholder-2x3.svg');
-  setImage('[data-bind-img="couplePrimaryPortrait"]', assets?.couplePrimaryPortrait, 'assets/images/placeholder-2x3.svg');
-  setImage('[data-bind-img="galleryHands"]', assets?.galleryCrops?.hands, 'assets/images/placeholder-5x4.svg');
+  // Images & Lightbox bindings (blank architectural frames when src is empty)
+  setImage('[data-bind-img="heroPortrait"]', assets?.heroPortrait);
+  setImage('[data-bind-img="groomPortrait"]', assets?.groomPortrait);
+  setImage('[data-bind-img="bridePortrait"]', assets?.bridePortrait);
+  setImage('[data-bind-img="couplePrimaryPortrait"]', assets?.couplePrimaryPortrait);
+  setImage('[data-bind-img="galleryHands"]', assets?.galleryCrops?.hands);
+
+  const inspectBtn = document.getElementById('btn-inspect-portrait');
+  const hasPrimaryPhoto = Boolean(assets?.couplePrimaryPortrait?.src && assets.couplePrimaryPortrait.src.trim());
+  if (inspectBtn) {
+    inspectBtn.hidden = !hasPrimaryPhoto;
+    inspectBtn.setAttribute('aria-hidden', hasPrimaryPhoto ? 'false' : 'true');
+  }
 
   setText('[data-bind="assets.couplePrimaryPortrait.lightboxTitle"]', assets?.couplePrimaryPortrait?.lightboxTitle);
   setText('[data-bind="assets.galleryCrops.hands.caption"]', assets?.galleryCrops?.hands?.caption);

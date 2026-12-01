@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>[TBD: Couple — Wedding Reception Invitation]</title>
-  <meta name="description" content="[TBD: Wedding Reception Invitation Summary]" />
+  <title>Praveen S &amp; Swathi N — Wedding Invitation · 12.03.2027</title>
+  <meta
+    name="description"
+    content="Wedding invitation for Praveen Sengodan and Swathi Nachimuthu on Friday, 12 March 2027 at Nalam Mahal, NH 44, Malaikovilur, Aravakurichi, Karur District, Tamil Nadu."
+  />
 
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/icons/ps-logo.png" />
 
   <!-- Google Fonts: Cormorant Garamond, Playfair Display, Manrope, Noto Serif Tamil -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,10 +45,10 @@
   <!-- Opening Monogram Intro Overlay -->
   <div id="kv-intro" class="kv-intro-overlay" aria-hidden="true">
     <div class="kv-monogram"></div>
-    <p class="kv-intro-date" data-bind="event.spacedDate">[TBD: DD &middot; MM &middot; YYYY]</p>
+    <p class="kv-intro-date" data-bind="event.spacedDate">12 &middot; 03 &middot; 2027</p>
   </div>
 
-  <!-- Opening Walking Film Overlay (Activated when introFilm.enabled is true) -->
+  <!-- Opening Walking Film Overlay -->
   <div id="kv-film" class="kv-film-overlay">
     <video
       id="kv-film-video"
@@ -54,7 +57,7 @@
       preload="none"
       width="708"
       height="825"
-      aria-label="Opening couple walking animation"
+      aria-label="Opening silhouette walking film for Praveen and Swathi"
     ></video>
     <button type="button" id="kv-film-skip" class="kv-film-skip">Skip &rsaquo;</button>
   </div>
@@ -67,9 +70,11 @@
   <!-- Floating Luxury Header Navigation -->
   <header class="site-header" aria-label="Invitation navigation">
     <div class="nav-bar-inner">
-      <a href="#scene-opening" class="nav-monogram-link" aria-label="Wedding Reception Home">
-        <span class="nav-monogram-badge" aria-hidden="true" data-bind="couple.monogramText">G&amp;B</span>
-        <span class="nav-couple-short" data-bind="couple.combinedShort">[TBD: Groom &amp; Bride]</span>
+      <a href="#scene-opening" class="nav-monogram-link" aria-label="Wedding Invitation Home">
+        <span class="nav-monogram-badge" aria-hidden="true">
+          <img src="assets/icons/ps-logo.png" alt="" width="325" height="231" />
+        </span>
+        <span class="nav-couple-short" data-bind="couple.combinedShort">Praveen &amp; Swathi</span>
       </a>
 
       <nav class="nav-links-desktop" aria-label="Section navigation">
@@ -143,36 +148,35 @@
     <!-- ====================================================================
          SCENE 01 — OPENING INVITATION (HERO)
          ==================================================================== -->
-    <section id="scene-opening" class="scene-opening" aria-label="Opening Wedding Reception Invitation">
+    <section id="scene-opening" class="scene-opening" aria-label="Opening Wedding Invitation">
       <div class="hero-stationery-frame">
         <div class="hero-layout-grid">
           <!-- Left / Center Typography Column -->
           <div class="hero-typography-col">
-            <div class="kv-monogram hero-monogram" role="img" aria-label="Couple monogram"></div>
+            <div class="kv-monogram hero-monogram" role="img" aria-label="Praveen & Swathi wedding monogram"></div>
 
-            <!-- Dynamic Personalized Guest Greeting Banner -->
-            <div id="guest-personal-banner" class="guest-personal-banner" aria-live="polite">
-              <span data-bind="copy.heroGuestPrefix">Cordially inviting</span>
-              <strong id="guest-banner-name" data-bind="copy.heroDefaultGuest">Honoured Guest</strong>
+            <!-- Personalized Guest Greeting Disabled -->
+            <div id="guest-personal-banner" class="guest-personal-banner" hidden aria-hidden="true">
+              <strong id="guest-banner-name"></strong>
             </div>
 
             <h1 class="hero-names-lockup reveal-item">
-              <span class="hero-name-primary" data-bind="couple.groomShort">[TBD: Groom]</span>
+              <span class="hero-name-primary" data-bind="couple.groomShort">Praveen S</span>
               <span class="hero-name-amp" aria-label="and">&amp;</span>
-              <span class="hero-name-primary" data-bind="couple.brideShort">[TBD: Bride]</span>
+              <span class="hero-name-primary" data-bind="couple.brideShort">Swathi N</span>
             </h1>
 
             <div class="hero-reception-meta reveal-item">
-              <p class="hero-reception-title" data-bind="event.typeLabel">Wedding Reception</p>
-              <p class="hero-reception-date-loc" data-bind="event.dateAndCity">[TBD: DD.MM.YYYY &middot; CITY]</p>
+              <p class="hero-reception-title" data-bind="event.typeLabel">Wedding Ceremony &amp; Reception</p>
+              <p class="hero-reception-date-loc" data-bind="event.dateAndCity">12.03.2027 &middot; Karur District</p>
             </div>
 
             <div class="hero-actions-row reveal-item">
               <a href="#scene-datetime" class="btn-primary-botanical">
-                <span>Reception Details</span>
+                <span>Schedule &amp; Countdown</span>
               </a>
               <a href="#scene-venue" class="btn-secondary-gold">
-                <span data-bind="event.venueBtnLabel">[TBD: Venue &middot; City]</span>
+                <span data-bind="event.venueBtnLabel">Nalam Mahal &middot; Karur District</span>
               </a>
             </div>
 
@@ -186,23 +190,24 @@
             </div>
           </div>
 
-          <!-- Right Editorial Arch Portrait Column -->
+          <!-- Right Editorial Arch Portrait Column (Intentionally Blank Until Supplied) -->
           <div class="hero-portrait-col reveal-item">
             <div class="hero-arch-wrapper">
-              <figure class="hero-arch-mask" id="hero-photo-mask">
+              <figure class="hero-arch-mask is-photo-empty" id="hero-photo-mask">
                 <img
                   data-bind-img="heroPortrait"
-                  src="assets/images/placeholder-2x3.svg"
-                  alt="Couple hero portrait placeholder (2:3)"
+                  alt="Praveen and Swathi hero portrait"
                   width="1080"
                   height="1620"
                   loading="eager"
                   fetchpriority="high"
                   decoding="async"
+                  hidden
+                  aria-hidden="true"
                 />
               </figure>
-              <div class="hero-kv-floating-seal" title="Couple Monogram" aria-hidden="true">
-                <span data-bind="couple.monogramText">G&amp;B</span>
+              <div class="hero-kv-floating-seal" title="Praveen & Swathi Monogram" aria-hidden="true">
+                <img src="assets/icons/ps-logo.png" alt="" width="325" height="231" />
               </div>
             </div>
           </div>
@@ -216,9 +221,9 @@
     <section id="scene-message" class="section-shell bg-cream" aria-labelledby="heading-celebration-of-love">
       <div class="container-reading">
         <div class="message-card-surface reveal-item">
-          <span class="eyebrow-tag" data-bind="copy.scene2Eyebrow">Wedding Reception Invitation</span>
+          <span class="eyebrow-tag" data-bind="copy.scene2Eyebrow">Wedding Invitation</span>
           <h2 id="heading-celebration-of-love" class="editorial-heading" data-bind="copy.scene2Heading">
-            A Celebration of Love
+            Together With Our Families
           </h2>
 
           <div class="ornamental-rule" aria-hidden="true">
@@ -230,65 +235,51 @@
           </div>
 
           <p class="invitation-lead-quote" data-bind="copy.scene2LeadQuote">
-            &ldquo;Together with our families, we warmly invite you to celebrate the beginning of our beautiful journey together.&rdquo;
+            &ldquo;With the blessings of our elders and the warmth of both families, we cordially invite you to celebrate the marriage of Praveen Sengodan and Swathi Nachimuthu.&rdquo;
           </p>
 
           <p class="invitation-body-serif" data-bind="copy.scene2BodyQuote">
-            &ldquo;[TBD: Formal English invitation quote mentioning Groom and Bride names.]&rdquo;
+            &ldquo;Join us in blessing Praveen S and Swathi N on Friday, 12 March 2027 at Nalam Mahal as they begin their life together, followed by the wedding reception in the afternoon.&rdquo;
           </p>
 
-          <!-- Collapsible Tamil Script View -->
-          <div id="scene2-tamil-panel" class="tamil-invitation-panel" lang="ta">
-            <p class="tamil-panel-heading" data-bind="copy.tamilHeader">
-              உ &middot; ஸ்ரீ கணபதி துணை &middot; திருமண வரவேற்பு அழைப்பிதழ்
-            </p>
-            <p data-bind="copy.tamilBodyTemplate">
-              [TBD: Traditional Tamil invitation summary]
-            </p>
-          </div>
+          <!-- English-Only Website: Collapsible Tamil panel omitted -->
 
-          <div class="tamil-toggle-wrap">
-            <button
-              type="button"
-              id="btn-scene2-tamil"
-              class="crop-tab-btn"
-              aria-expanded="false"
-              aria-controls="scene2-tamil-panel"
-            >
-              Show Original Tamil Script Summary (தமிழ்)
-            </button>
-          </div>
-
-          <!-- Groom & Bride Portraits -->
+          <!-- Groom & Bride Portrait Plaques (Frames Reserved Blank Until Final Photos Arrive) -->
           <div class="credentials-pair-grid">
             <div class="person-plaque">
-              <img
-                class="person-portrait"
-                data-bind-img="groomPortrait"
-                src="assets/images/placeholder-2x3.svg"
-                alt="Groom portrait placeholder (2:3)"
-                width="800"
-                height="1200"
-                loading="lazy"
-              />
+              <div class="person-portrait-slot is-photo-empty">
+                <img
+                  class="person-portrait"
+                  data-bind-img="groomPortrait"
+                  alt="Praveen Sengodan portrait"
+                  width="800"
+                  height="1200"
+                  loading="lazy"
+                  hidden
+                  aria-hidden="true"
+                />
+              </div>
               <span class="person-role-label">The Groom</span>
-              <h3 class="person-full-name" data-bind="couple.groomFull">[TBD: Groom Full Name]</h3>
+              <h3 class="person-full-name" data-bind="couple.groomFull">Praveen Sengodan</h3>
             </div>
 
             <div class="credentials-amp" aria-hidden="true">&amp;</div>
 
             <div class="person-plaque">
-              <img
-                class="person-portrait"
-                data-bind-img="bridePortrait"
-                src="assets/images/placeholder-2x3.svg"
-                alt="Bride portrait placeholder (2:3)"
-                width="800"
-                height="1200"
-                loading="lazy"
-              />
+              <div class="person-portrait-slot is-photo-empty">
+                <img
+                  class="person-portrait"
+                  data-bind-img="bridePortrait"
+                  alt="Swathi Nachimuthu portrait"
+                  width="800"
+                  height="1200"
+                  loading="lazy"
+                  hidden
+                  aria-hidden="true"
+                />
+              </div>
               <span class="person-role-label">The Bride</span>
-              <h3 class="person-full-name" data-bind="couple.brideFull">[TBD: Bride Full Name]</h3>
+              <h3 class="person-full-name" data-bind="couple.brideFull">Swathi Nachimuthu</h3>
             </div>
           </div>
         </div>
@@ -301,51 +292,53 @@
     <section id="scene-couple" class="section-shell bg-ivory" aria-labelledby="heading-the-couple">
       <div class="container-editorial">
         <div class="scene-section-header reveal-item">
-          <span class="eyebrow-tag" data-bind="copy.scene3Eyebrow">Portrait of Togetherness</span>
+          <span class="eyebrow-tag" data-bind="copy.scene3Eyebrow">A Quiet Keepsake</span>
           <h2 id="heading-the-couple" class="editorial-heading" data-bind="couple.combinedShort">
-            [TBD: Groom &amp; Bride]
+            Praveen &amp; Swathi
           </h2>
         </div>
 
         <div class="couple-editorial-spread">
-          <!-- Primary Portrait -->
+          <!-- Primary Portrait Frame (Blank Reservation) -->
           <figure class="couple-main-portrait-card reveal-item">
-            <div class="couple-clip-frame">
+            <div class="couple-clip-frame is-photo-empty">
               <img
                 id="couple-primary-img"
                 data-bind-img="couplePrimaryPortrait"
-                src="assets/images/placeholder-2x3.svg"
-                alt="Primary couple portrait placeholder (2:3)"
+                alt="Praveen and Swathi couple portrait"
                 width="1080"
                 height="1620"
                 loading="lazy"
+                hidden
+                aria-hidden="true"
               />
             </div>
             <figcaption class="couple-caption-bar">
-              <span class="couple-caption-title" data-bind="couple.combinedShort">[TBD: Groom &amp; Bride]</span>
-              <button type="button" id="btn-inspect-portrait" class="crop-tab-btn">
+              <span class="couple-caption-title" data-bind="couple.combinedShort">Praveen &amp; Swathi</span>
+              <button type="button" id="btn-inspect-portrait" class="crop-tab-btn" hidden aria-hidden="true">
                 Inspect Full Portrait
               </button>
             </figcaption>
           </figure>
 
-          <!-- Secondary Layered Detail & Editorial Story -->
+          <!-- Secondary Layered Gallery Frame & Editorial Story -->
           <div class="couple-secondary-col">
             <div class="detail-layer-card reveal-item" id="parallax-detail-card">
-              <div class="detail-crop-viewport">
+              <div class="detail-crop-viewport is-photo-empty">
                 <img
                   id="secondary-crop-img"
                   data-bind-img="galleryHands"
-                  src="assets/images/placeholder-5x4.svg"
-                  alt="Detail crop placeholder I (5:4)"
+                  alt="Praveen and Swathi gallery frame I"
                   width="1000"
                   height="800"
                   loading="lazy"
+                  hidden
+                  aria-hidden="true"
                 />
               </div>
               <div class="crop-switcher-group">
                 <span id="secondary-crop-caption" class="detail-crop-caption" data-bind="assets.galleryCrops.hands.caption">
-                  Detail I &middot; Clasped Hands, Mehendi &amp; Bangles
+                  Gallery I &middot; Moments Together
                 </span>
                 <div class="crop-tabs-row">
                   <button
@@ -355,7 +348,7 @@
                     data-crop-mode="hands"
                     data-bind="assets.galleryCrops.hands.tabLabel"
                   >
-                    Hands &amp; Mehendi
+                    Moment I
                   </button>
                   <button
                     type="button"
@@ -364,7 +357,7 @@
                     data-crop-mode="closeup"
                     data-bind="assets.galleryCrops.closeup.tabLabel"
                   >
-                    Together
+                    Moment II
                   </button>
                   <button
                     type="button"
@@ -373,19 +366,19 @@
                     data-crop-mode="rings"
                     data-bind="assets.galleryCrops.rings.tabLabel"
                   >
-                    The Rings
+                    Moment III
                   </button>
                 </div>
               </div>
             </div>
 
             <div class="editorial-story-note reveal-item">
-              <p class="story-eyebrow" data-bind="copy.scene3StoryEyebrow">[TBD: DAY EVENING &middot; CITY]</p>
+              <p class="story-eyebrow" data-bind="copy.scene3StoryEyebrow">FRIDAY &middot; 12 MARCH 2027 &middot; NALAM MAHAL</p>
               <p class="story-quote" data-bind="copy.scene3StoryQuote">
-                &ldquo;Every shared smile and quiet promise has led us to this evening of gratitude, surrounded by the elders, relatives, and friends who shaped our lives.&rdquo;
+                &ldquo;Surrounded by our parents, relatives, and dear friends, we look forward to sharing this auspicious morning and celebratory afternoon with you.&rdquo;
               </p>
               <p class="story-photo-note" data-bind="copy.scene3PhotoNote">
-                [TBD: Photography attribution and lighting note.]
+                Wedding Ceremony 4:30 AM – 5:30 AM IST &middot; Reception 12:30 PM – 3:00 PM IST &middot; Karur District, Tamil Nadu.
               </p>
             </div>
           </div>
@@ -401,16 +394,16 @@
         <div class="announcement-showcase reveal-item">
           <div class="ornamental-rule" aria-hidden="true">
             <span class="ornamental-rule-line"></span>
-            <span class="announcement-date-mark" data-bind="event.spacedDate">[TBD: DD &middot; MM &middot; YYYY]</span>
+            <span class="announcement-date-mark" data-bind="event.spacedDate">12 &middot; 03 &middot; 2027</span>
             <span class="ornamental-rule-line"></span>
           </div>
 
           <h2 id="heading-two-hearts" class="announcement-display-quote" data-bind="copy.scene4DisplayQuote">
-            &ldquo;Two Hearts. One Beautiful Beginning.&rdquo;
+            &ldquo;Two Hearts. One New Beginning.&rdquo;
           </h2>
 
           <p class="announcement-sub-quote" data-bind="copy.scene4SubQuote">
-            &ldquo;Join us as we celebrate this special chapter in our lives.&rdquo;
+            &ldquo;Your presence and heartfelt blessings will make our wedding day truly memorable.&rdquo;
           </p>
 
           <div class="ornamental-rule" aria-hidden="true">
@@ -432,28 +425,49 @@
       <div class="container-reading">
         <div class="date-monument-card reveal-item">
           <span class="eyebrow-tag">Mark Your Calendar</span>
-          <h2 id="heading-reception-schedule" class="sr-only">Reception Date and Time</h2>
+          <h2 id="heading-reception-schedule" class="sr-only">Wedding Ceremony &amp; Reception Schedule</h2>
 
           <div class="date-lockup-stack">
-            <span class="date-weekday-label" data-bind="event.weekdayLabel">[TBD: DAY]</span>
-            <span class="date-sculptural-14" data-bind="event.dayNumber">14</span>
-            <span class="date-month-year-label" data-bind="event.monthYearLabel">[TBD: MM &middot; YYYY]</span>
+            <span class="date-weekday-label" data-bind="event.weekdayLabel">FRIDAY</span>
+            <span class="date-sculptural-14" data-bind="event.dayNumber">12</span>
+            <span class="date-month-year-label" data-bind="event.monthYearLabel">03 &middot; 2027</span>
             <div class="date-time-pill">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"></circle>
                 <polyline points="12 7 12 12 15.5 14"></polyline>
               </svg>
-              <span data-bind="event.timeRangeDisplay">[TBD: 6:00 PM – 9:00 PM]</span>
+              <span>Ceremony <strong data-bind="event.timeRangeDisplay">4:30 AM – 5:30 AM IST</strong></span>
             </div>
           </div>
 
-          <!-- Countdown Grid (Static 00 placeholders for Milestone 3B; live logic in 3C) -->
+          <!-- Dual Independent Schedule Cards (Ceremony & Reception) -->
+          <div class="event-schedule-pair" role="group" aria-label="Wedding ceremony and reception timings">
+            <div class="schedule-event-card">
+              <span class="schedule-event-label" data-bind="event.ceremonyTitle">Wedding Ceremony</span>
+              <p class="schedule-event-time" data-bind="event.timeRangeDisplay">4:30 AM – 5:30 AM IST</p>
+              <span class="schedule-event-meta">
+                <span data-bind="event.venueDateLine">FRIDAY, 12.03.2027</span> &middot;
+                <span data-bind="venue.name">Nalam Mahal</span>
+              </span>
+            </div>
+
+            <div class="schedule-event-card">
+              <span class="schedule-event-label" data-bind="reception.title">Wedding Reception</span>
+              <p class="schedule-event-time" data-bind="reception.timeLine">12:30 PM – 3:00 PM IST</p>
+              <span class="schedule-event-meta">
+                <span data-bind="reception.dateLine">FRIDAY, 12.03.2027</span> &middot;
+                <span data-bind="reception.venueName">Nalam Mahal</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Countdown Grid (Anchored to Wedding Ceremony: 12 March 2027, 4:30 AM IST) -->
           <div
             id="countdown-grid-container"
             class="countdown-boxes-grid"
             role="timer"
             aria-live="polite"
-            aria-label="Countdown to the Wedding Reception"
+            aria-label="Countdown to the Wedding Ceremony on 12 March 2027 at 4:30 AM IST"
           >
             <div class="countdown-unit-card">
               <span id="cd-days" class="countdown-digit">00</span>
@@ -477,11 +491,11 @@
           <div id="countdown-lifecycle-banner" class="countdown-state-banner" role="status" aria-live="polite"></div>
 
           <p class="tz-caption">
-            Synchronized to India Standard Time (<code>Asia/Kolkata</code> &middot; UTC+05:30) &middot;
-            <span data-bind="event.tzCaptionDate">[TBD: Schedule]</span>
+            Countdown to Wedding Ceremony &middot; India Standard Time (<code>Asia/Kolkata</code> &middot; UTC+05:30) &middot;
+            <span data-bind="event.tzCaptionDate">Wedding FRIDAY, 12.03.2027 &middot; 4:30 AM – 5:30 AM IST</span>
           </p>
 
-          <!-- Interactive State Verification Switcher (Wired in Milestone 3C) -->
+          <!-- Interactive State Verification Switcher -->
           <div class="timer-preview-bar">
             <span class="timer-preview-label">Timer Mode:</span>
             <button type="button" id="btn-timer-live" class="crop-tab-btn active" data-timer-mode="live">
@@ -504,7 +518,7 @@
     <section id="scene-venue" class="section-shell bg-cream" aria-labelledby="heading-celebrate-with-us">
       <div class="container-editorial">
         <div class="scene-section-header reveal-item">
-          <span class="eyebrow-tag">The Reception Venue</span>
+          <span class="eyebrow-tag">The Wedding &amp; Reception Venue</span>
           <h2 id="heading-celebrate-with-us" class="editorial-heading">
             Celebrate With Us
           </h2>
@@ -514,24 +528,35 @@
           <!-- Left: Venue Information & Actions -->
           <div class="venue-info-card reveal-item">
             <div>
-              <span class="tamil-blessing-pill venue-tamil-pill" lang="ta" data-bind="venue.tamilNameLine">
-                [TBD: Tamil Venue Name &middot; City]
-              </span>
-              <h3 class="venue-title-serif" data-bind="venue.name">[TBD: Venue Hall Name]</h3>
-              <p class="venue-location-line" data-bind="venue.shortLocation">[TBD: Area, City, State, Country]</p>
+              <h3 class="venue-title-serif" data-bind="venue.name">Nalam Mahal</h3>
+              <p class="venue-location-line" data-bind="venue.shortLocation">
+                NH 44, Malaikovilur, Aravakurichi, Karur District, Tamil Nadu 639109
+              </p>
 
               <ul class="venue-meta-list">
                 <li class="venue-meta-item">
                   <strong class="venue-meta-label">Date:</strong>
-                  <span data-bind="event.venueDateLine">[TBD: Weekday, DD.MM.YYYY]</span>
+                  <span data-bind="event.venueDateLine">FRIDAY, 12.03.2027</span>
+                </li>
+                <li class="venue-meta-item">
+                  <strong class="venue-meta-label">Ceremony:</strong>
+                  <span data-bind="event.venueTimeLine">4:30 AM – 5:30 AM IST</span>
                 </li>
                 <li class="venue-meta-item">
                   <strong class="venue-meta-label">Reception:</strong>
-                  <span data-bind="event.venueTimeLine">[TBD: 6:00 PM – 9:00 PM IST]</span>
+                  <span data-bind="reception.timeLine">12:30 PM – 3:00 PM IST</span>
                 </li>
                 <li class="venue-meta-item">
-                  <strong class="venue-meta-label">Landmark:</strong>
-                  <span data-bind="venue.landmark">[TBD: Street / Landmark, Area, City – PIN]</span>
+                  <strong class="venue-meta-label">Landmarks:</strong>
+                  <span data-bind="venue.landmark">
+                    NH 44 (Srinagar–Kanyakumari Highway), near Panaiyampalayam / Nagampalli &middot; Sellaparaiamman Temple &amp; Arulmigu Sellandiamman Temple nearby.
+                  </span>
+                </li>
+                <li class="venue-meta-item">
+                  <strong class="venue-meta-label">Access:</strong>
+                  <span data-bind="venue.accessNotes">
+                    Service road access outside venue &middot; Spacious parking available &middot; Allow buffer for moderate highway traffic.
+                  </span>
                 </li>
               </ul>
             </div>
@@ -540,7 +565,7 @@
               <a
                 id="link-google-maps-directions"
                 data-bind-href="venue.googleMapsUrl"
-                href="#scene-venue"
+                href="https://maps.app.goo.gl/sPB45TzQ62jxrsXCA"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-primary-botanical"
@@ -558,15 +583,15 @@
             </div>
           </div>
 
-          <!-- Right: Resilient Architectural Route Schematic (no height="auto" SVG attribute) -->
+          <!-- Right: Resilient Architectural Route Schematic -->
           <div class="venue-schematic-card reveal-item">
             <div>
               <div class="schematic-header">
-                <span class="schematic-title">Location &amp; Approach Schematic</span>
-                <span class="schematic-pin" data-bind="venue.pinLabel">[TBD: City &middot; PIN]</span>
+                <span class="schematic-title">Approach Schematic</span>
+                <span class="schematic-pin" data-bind="venue.pinLabel">Karur District &middot; PIN 639109</span>
               </div>
 
-              <div class="schematic-map-canvas" role="img" aria-label="Illustrated route map showing approach to reception venue">
+              <div class="schematic-map-canvas" role="img" aria-label="Illustrative route schematic from Karur via NH 44 to Nalam Mahal">
                 <svg viewBox="0 0 420 220" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="420" height="220" rx="12" fill="#F8F5EE"/>
                   <!-- Subtle Grid Lines -->
@@ -576,18 +601,22 @@
                   <path data-schematic-road="dash" d="M28 175C95 168 150 135 215 112C265 94 320 82 385 68" stroke="#465747" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
                   <!-- Origin Node -->
                   <circle id="schematic-origin-dot" cx="58" cy="171" r="7" fill="#465747"/>
-                  <text id="schematic-origin-text" x="32" y="198" fill="#302E2A" font-family="Manrope, sans-serif" font-size="11" font-weight="600" data-bind="venue.schematicRoute.originLabel">[TBD: Origin Hub]</text>
-                  <!-- Landmark Node -->
+                  <text id="schematic-origin-text" x="44" y="198" fill="#302E2A" font-family="Manrope, sans-serif" font-size="11" font-weight="600" data-bind="venue.schematicRoute.originLabel">Karur</text>
+                  <!-- Highway Route Node -->
                   <circle id="schematic-midpoint-dot" cx="198" cy="118" r="6" fill="#C5A46D"/>
-                  <text id="schematic-midpoint-text" x="148" y="146" fill="#302E2A" font-family="Manrope, sans-serif" font-size="10.5" data-bind="venue.schematicRoute.midpointLabel">[TBD: Landmark Rd]</text>
+                  <text id="schematic-midpoint-text" x="172" y="148" fill="#302E2A" font-family="Manrope, sans-serif" font-size="10.5" data-bind="venue.schematicRoute.midpointLabel">NH 44 &middot; Malaikovilur</text>
                   <!-- Destination Venue Pin -->
                   <circle id="schematic-dest-halo" cx="318" cy="82" r="16" fill="rgba(197, 164, 109, 0.25)"/>
                   <circle id="schematic-dest-pin" cx="318" cy="82" r="8" fill="#465747" stroke="#F8F5EE" stroke-width="2"/>
                   <rect x="235" y="24" width="160" height="40" rx="8" fill="#302E2A"/>
-                  <text x="315" y="42" text-anchor="middle" fill="#F8F5EE" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="600" data-bind="venue.schematicRoute.destinationTitle">[TBD: Venue Hall]</text>
-                  <text x="315" y="56" text-anchor="middle" fill="#C5A46D" font-family="Manrope, sans-serif" font-size="9.5" data-bind="venue.schematicRoute.destinationSubtitle">[TBD: Area &middot; City]</text>
+                  <text x="315" y="42" text-anchor="middle" fill="#F8F5EE" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="600" data-bind="venue.schematicRoute.destinationTitle">Nalam Mahal</text>
+                  <text x="315" y="56" text-anchor="middle" fill="#C5A46D" font-family="Manrope, sans-serif" font-size="9.5" data-bind="venue.schematicRoute.destinationSubtitle">Approx. 19.8 km &middot; ~26 mins</text>
                 </svg>
               </div>
+
+              <p class="schematic-travel-note" data-bind="venue.schematicRoute.travelNote">
+                Illustrative schematic only &middot; Karur &rarr; NH 44 &rarr; Nalam Mahal (Approx. 19.8 km, ~26 mins via NH 44)
+              </p>
             </div>
 
             <div class="schematic-footer">
@@ -595,7 +624,7 @@
               <a
                 id="link-google-maps-schematic"
                 data-bind-href="venue.googleMapsUrl"
-                href="#scene-venue"
+                href="https://maps.app.goo.gl/sPB45TzQ62jxrsXCA"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="schematic-nav-link"
@@ -614,7 +643,7 @@
     <section id="scene-family" class="section-shell bg-ivory" aria-labelledby="heading-family-blessings">
       <div class="container-editorial">
         <div class="family-section-header reveal-item">
-          <span class="eyebrow-tag" data-bind="families.eyebrow">With the Love &amp; Blessings of Our Elders</span>
+          <span class="eyebrow-tag" data-bind="families.eyebrow">With the Blessings of Our Parents</span>
           <h2 id="heading-family-blessings" class="editorial-heading" data-bind="families.heading">Our Families</h2>
         </div>
 
@@ -622,30 +651,28 @@
           <!-- Groom's Family Column -->
           <article class="family-pillar-card reveal-item" aria-label="Groom's Family">
             <h3 class="family-side-title" data-bind="families.groomSide.title">Groom&rsquo;s Family</h3>
-            <span class="family-side-tamil" lang="ta" data-bind="families.groomSide.tamilTitle">மணமகன் வீட்டார்</span>
 
             <ul class="family-members-list" data-bind-list="families.groomSide.members">
-              <li class="family-member-name">[TBD: Groom Parent 1]</li>
-              <li class="family-member-name">[TBD: Groom Parent 2]</li>
+              <li class="family-member-name">Sengodan P</li>
+              <li class="family-member-name">Vasanthi S</li>
             </ul>
 
-            <div class="family-residence-box">
-              <span data-bind="families.groomSide.residence">[TBD: Groom Family Residence]</span>
+            <div class="family-residence-box" hidden>
+              <span data-bind="families.groomSide.residence"></span>
             </div>
           </article>
 
           <!-- Bride's Family Column -->
           <article class="family-pillar-card reveal-item" aria-label="Bride's Family">
             <h3 class="family-side-title" data-bind="families.brideSide.title">Bride&rsquo;s Family</h3>
-            <span class="family-side-tamil" lang="ta" data-bind="families.brideSide.tamilTitle">மணமகள் வீட்டார்</span>
 
             <ul class="family-members-list" data-bind-list="families.brideSide.members">
-              <li class="family-member-name">[TBD: Bride Parent 1]</li>
-              <li class="family-member-name">[TBD: Bride Parent 2]</li>
+              <li class="family-member-name">Nachimuthu P</li>
+              <li class="family-member-name">Sumathi N</li>
             </ul>
 
-            <div class="family-residence-box">
-              <span data-bind="families.brideSide.residence">[TBD: Bride Family Residence]</span>
+            <div class="family-residence-box" hidden>
+              <span data-bind="families.brideSide.residence"></span>
             </div>
           </article>
         </div>
@@ -658,27 +685,27 @@
     <section id="scene-closing" class="section-shell bg-ivory closing-section" aria-labelledby="heading-closing-gift">
       <div class="container-reading closing-container">
         <div class="reveal-item">
-          <div class="kv-monogram closing-monogram" role="img" aria-label="Couple monogram"></div>
+          <div class="kv-monogram closing-monogram" role="img" aria-label="Praveen & Swathi wedding monogram"></div>
 
           <h2 id="heading-closing-gift" class="editorial-heading closing-heading" data-bind="copy.scene8Heading">
             &ldquo;Your Presence Is Our Greatest Gift&rdquo;
           </h2>
 
           <p class="invitation-body-serif closing-body" data-bind="copy.scene8Line1">
-            &ldquo;Your presence and blessings will make our celebration even more special.&rdquo;
+            &ldquo;We look forward to welcoming you on Friday, 12 March 2027 at Nalam Mahal.&rdquo;
           </p>
 
           <p class="closing-valediction" data-bind="copy.scene8Line2">
-            &ldquo;[TBD: With love and warm regards, Couple and our families.]&rdquo;
+            &ldquo;With warm regards, Praveen, Swathi, and our families.&rdquo;
           </p>
 
           <div class="closing-signature-block">
-            <p class="closing-couple-name" data-bind="couple.combinedShort">[TBD: Groom &amp; Bride]</p>
-            <p class="closing-date-loc" data-bind="event.dateAndCity">[TBD: DD.MM.YYYY &middot; CITY]</p>
+            <p class="closing-couple-name" data-bind="couple.combinedShort">Praveen &amp; Swathi</p>
+            <p class="closing-date-loc" data-bind="event.dateAndCity">12.03.2027 &middot; Karur District</p>
           </div>
 
-          <!-- Visitor-Initiated Calendar Actions (Wired in Milestone 3C) -->
-          <div class="closing-actions-stack" role="group" aria-label="Save reception date to calendar">
+          <!-- Dual Event Calendar Actions (.ics w/ 2 VEVENTs + Separate Google Calendar Links) -->
+          <div class="closing-actions-stack" role="group" aria-label="Save wedding ceremony and reception to calendar">
             <button type="button" id="btn-download-ics" class="btn-primary-botanical">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -686,7 +713,7 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              <span>Add to Calendar (.ics)</span>
+              <span>Download Calendar (.ics)</span>
             </button>
 
             <a
@@ -696,19 +723,29 @@
               rel="noopener noreferrer"
               class="btn-secondary-gold"
             >
-              <span>Open in Google Calendar</span>
+              <span>Wedding &middot; Google Calendar</span>
+            </a>
+
+            <a
+              id="link-google-calendar-reception"
+              href="#scene-closing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary-gold"
+            >
+              <span>Reception &middot; Google Calendar</span>
             </a>
           </div>
         </div>
 
         <footer class="site-footer">
-          <p data-bind="copy.footerLine">[TBD: Couple Names &middot; Wedding Reception &middot; Date &middot; Venue]</p>
+          <p data-bind="copy.footerLine">Praveen Sengodan &amp; Swathi Nachimuthu &middot; Friday, 12.03.2027 &middot; Nalam Mahal, Karur District</p>
         </footer>
       </div>
     </section>
   </main>
 
-  <!-- Full-Screen Portrait Lightbox Modal (Wired in Milestone 3C) -->
+  <!-- Full-Screen Portrait Lightbox Modal (Only active when primary portrait is supplied) -->
   <div
     id="portrait-lightbox-modal"
     class="modal-backdrop"
@@ -716,10 +753,10 @@
     aria-modal="true"
     aria-labelledby="lightbox-title"
   >
-    <div class="lightbox-dialog-card">
+    <div class="lightbox-dialog-card is-photo-empty">
       <div class="lightbox-header">
         <span id="lightbox-title" class="lightbox-title" data-bind="assets.couplePrimaryPortrait.lightboxTitle">
-          [TBD: Groom &amp; Bride — Original Portrait]
+          Praveen S &amp; Swathi N — Portrait
         </span>
         <button type="button" id="btn-close-lightbox" class="crop-tab-btn" aria-label="Close portrait lightbox">
           Close &times;
@@ -727,12 +764,13 @@
       </div>
       <img
         data-bind-img="couplePrimaryPortrait"
-        src="assets/images/placeholder-2x3.svg"
-        alt="Primary couple portrait placeholder (2:3)"
+        alt="Praveen and Swathi couple portrait"
         width="1080"
         height="1620"
         loading="lazy"
         decoding="async"
+        hidden
+        aria-hidden="true"
       />
     </div>
   </div>

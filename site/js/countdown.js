@@ -22,13 +22,14 @@ export function parseIsoInstant(isoString) {
 export function computeCountdownState(eventConfig, mode = 'live', nowMs = Date.now()) {
   const ev = eventConfig?.event || {};
   const coupleShort = eventConfig?.couple?.combinedShort || 'the couple';
-  const venueName = eventConfig?.venue?.name || 'the venue';
+  const venueName = ev.venueName || eventConfig?.venue?.name || 'the venue';
   const city = ev.cityShort || '';
+  const ceremonyTitle = ev.ceremonyTitle || 'Wedding Ceremony';
   const timeRange = ev.timeRangeDisplay || '';
   const tzLabel = ev.timeZoneLabel || 'IST';
   const compactDate = ev.compactDate || '';
 
-  const ongoingMessage = `The Reception Celebration Is Currently Underway at ${venueName}${city ? `, ${city}` : ''} (${timeRange} ${tzLabel}).`;
+  const ongoingMessage = `The ${ceremonyTitle} Is Currently Underway at ${venueName}${city ? `, ${city}` : ''} (${timeRange} ${tzLabel}).`;
   const completedMessage = `Thank You for Celebrating With ${coupleShort} on ${compactDate}.`;
 
   if (mode === 'ongoing') {

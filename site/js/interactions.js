@@ -11,6 +11,12 @@ let toastTimeoutId = null;
 let isLightboxVisible = false;
 let lastFocusedBeforeLightbox = null;
 let mobileDrawerOpenChecker = () => false;
+let activeEventConfig = null;
+
+function isPrimaryPortraitConfigured(eventConfig) {
+  const src = eventConfig?.assets?.couplePrimaryPortrait?.src;
+  return Boolean(typeof src === 'string' && src.trim());
+}
 
 export function syncBodyScrollLock() {
   const shouldLock = isLightboxVisible || Boolean(mobileDrawerOpenChecker());
@@ -105,17 +111,29 @@ export function renderGuestBanner(rawGuestName) {
   const nameNode = document.getElementById('guest-banner-name');
   if (!banner || !nameNode) return;
 
+  if (activeEventConfig?.features?.guestGreetingEnabled === false) {
+    banner.classList.remove('visible');
+    banner.hidden = true;
+    return;
+  }
+
   const safeName = sanitizeGuestName(rawGuestName);
   if (safeName) {
     nameNode.textContent = safeName;
     banner.classList.add('visible');
+    banner.hidden = false;
   } else {
-    nameNode.textContent = 'Honoured Guest';
+    nameNode.textContent = '';
     banner.classList.remove('visible');
+    banner.hidden = true;
   }
 }
 
-function initGuestGreetingFromUrl() {
+function initGuestGreetingFromUrl(eventConfig) {
+  if (eventConfig?.features?.guestGreetingEnabled === false) {
+    renderGuestBanner('');
+    return;
+  }
   try {
     const params = new URLSearchParams(window.location.search);
     const guest = params.get('to') || params.get('guest');
@@ -160,7 +178,7 @@ export function switchEditorialCrop(mode, eventConfig) {
   const target = crops[mode] || crops.hands;
   if (!target) return;
 
-  applyImageWithFallback(imgEl, target, 'assets/images/placeholder-5x4.svg');
+  applyImageWithFallback(imgEl, target, '');
   capEl.textContent = target.caption || '';
 
   document.querySelectorAll('[data-crop-mode]').forEach((btn) => {
@@ -180,6 +198,7 @@ function getModalFocusableElements(modal) {
 }
 
 export function openLightboxModal(triggerEl) {
+  if (!isPrimaryPortraitConfigured(activeEventConfig)) return;
   const modal = document.getElementById('portrait-lightbox-modal');
   if (!modal || isLightboxVisible) return;
 
@@ -261,11 +280,12 @@ function initVenueInteractions(eventConfig) {
    8. Initialization
    -------------------------------------------------------------------------- */
 export function initInteractions(eventConfig, { isMobileNavOpenFn, onLayoutRefresh } = {}) {
+  activeEventConfig = eventConfig || null;
   if (typeof isMobileNavOpenFn === 'function') {
     mobileDrawerOpenChecker = isMobileNavOpenFn;
   }
 
-  initGuestGreetingFromUrl();
+  initGuestGreetingFromUrl(eventConfig);
   initVenueInteractions(eventConfig);
 
   // Toast dismiss
@@ -288,18 +308,21 @@ export function initInteractions(eventConfig, { isMobileNavOpenFn, onLayoutRefre
     });
   });
 
-  // Portrait lightbox triggers & modal handlers
+  // Portrait lightbox triggers & modal handlers (disabled cleanly if portrait not yet supplied)
   const inspectBtn = document.getElementById('btn-inspect-portrait');
   const primaryImg = document.getElementById('couple-primary-img');
   const closeLightboxBtn = document.getElementById('btn-close-lightbox');
   const lightboxModal = document.getElementById('portrait-lightbox-modal');
+  const portraitAvailable = isPrimaryPortraitConfigured(eventConfig);
 
-  if (inspectBtn) {
+  if (inspectBtn && portraitAvailable) {
     inspectBtn.addEventListener('click', () => openLightboxModal(inspectBtn));
   }
   if (primaryImg) {
-    primaryImg.style.cursor = 'pointer';
-    primaryImg.addEventListener('click', () => openLightboxModal(inspectBtn || primaryImg));
+    primaryImg.style.cursor = portraitAvailable ? 'pointer' : 'default';
+    if (portraitAvailable) {
+      primaryImg.addEventListener('click', () => openLightboxModal(inspectBtn || primaryImg));
+    }
   }
   if (closeLightboxBtn) {
     closeLightboxBtn.addEventListener('click', closeLightboxModal);
