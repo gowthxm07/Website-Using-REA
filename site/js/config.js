@@ -2,7 +2,8 @@
  * WEDDING_EVENT — Single Source of Truth Configuration Schema
  *
  * Replace every `[TBD: ...]` placeholder with the new couple's verified details
- * before populating scenes in Milestones 3B–3E. Do not invent unknown details.
+ * before final content population. Image assets currently point to neutral SVG
+ * placeholders matching exact aspect ratios until Milestone 3E photo integration.
  */
 export const WEDDING_EVENT = {
   // 1. Couple & Monogram Identity
@@ -13,24 +14,24 @@ export const WEDDING_EVENT = {
     brideFull: '[TBD: Bride Full Name]',
     brideShort: '[TBD: Bride Short Name]',
     brideInitial: '[TBD]',
-    monogramText: '[TBD]',
+    monogramText: 'G&B',
     combinedShort: '[TBD: Groom & Bride]',
-    tamilGroomName: '[TBD: Groom Name in Tamil]',
-    tamilBrideName: '[TBD: Bride Name in Tamil]'
+    tamilGroomName: '[TBD: Groom Tamil Name]',
+    tamilBrideName: '[TBD: Bride Tamil Name]'
   },
 
   // 2. Event Schedule, Timezone & Calendar Metadata
   event: {
     typeLabel: 'Wedding Reception',
-    pageTitle: '[TBD: Groom & Bride — Wedding Reception Invitation · DD.MM.YYYY]',
-    metaDescription: '[TBD: SEO invitation summary with couple names, date, and venue]',
-    weekdayLabel: '[TBD: DAY OF WEEK]',
-    dayNumber: '[TBD]',
+    pageTitle: '[TBD: Couple — Wedding Reception Invitation]',
+    metaDescription: '[TBD: Wedding Reception Invitation Summary]',
+    weekdayLabel: '[TBD: DAY]',
+    dayNumber: '14',
     monthYearLabel: '[TBD: MM · YYYY]',
     compactDate: '[TBD: DD.MM.YYYY]',
     spacedDate: '[TBD: DD · MM · YYYY]',
     cityShort: '[TBD: City]',
-    timeRangeDisplay: '[TBD: H:MM PM – H:MM PM]',
+    timeRangeDisplay: '[TBD: 6:00 PM – 9:00 PM]',
     timeZoneName: 'Asia/Kolkata',
     timeZoneLabel: 'IST',
     timeZoneOffsetLabel: 'UTC+05:30',
@@ -43,11 +44,11 @@ export const WEDDING_EVENT = {
   // 3. Calendar Export Settings (.ics & Google Calendar)
   calendar: {
     icsProdId: '-//WeddingInvitation//Reception2026//EN',
-    icsUid: '[TBD: couple-reception-yyyymmdd@domain.wedding]',
-    icsFilename: '[TBD: Couple-Wedding-Reception-DD-MM-YYYY.ics]',
+    icsUid: '[TBD: couple-reception@domain.wedding]',
+    icsFilename: '[TBD: Couple-Wedding-Reception.ics]',
     icsDtstamp: '[TBD: YYYYMMDDTHHmmssZ]',
     summaryTitle: '[TBD: Groom & Bride — Wedding Reception]',
-    detailsText: '[TBD: Calendar description containing blessings, date, IST time, and venue]'
+    detailsText: '[TBD: Calendar description]'
   },
 
   // 4. Invitation Copy & Bilingual Tamil Messages
@@ -59,22 +60,22 @@ export const WEDDING_EVENT = {
     scene2LeadQuote:
       '“Together with our families, we warmly invite you to celebrate the beginning of our beautiful journey together.”',
     scene2BodyQuote:
-      '[TBD: Formal English invitation quote mentioning Groom and Bride names]',
+      '“[TBD: With the blessings of our elders and the love of our families, we cordially invite you to join us in celebrating the wedding reception of Groom and Bride.]”',
     tamilHeader: 'உ · ஸ்ரீ கணபதி துணை · திருமண வரவேற்பு அழைப்பிதழ்',
     tamilBodyTemplate:
-      '[TBD: Traditional Tamil invitation summary with Groom and Bride Tamil names]',
+      '[TBD: பெரியோர்களின் ஆசியுடனும், இரு குடும்பத்தினரின் அன்புடனும் நடைபெறும் மணமக்கள் திருமண வரவேற்பு விழாவிற்கு அன்புடன் அழைக்கின்றோம்.]',
     scene3Eyebrow: 'Portrait of Togetherness',
     scene3StoryEyebrow: '[TBD: DAY EVENING · CITY]',
     scene3StoryQuote:
       '“Every shared smile and quiet promise has led us to this evening of gratitude, surrounded by the elders, relatives, and friends who shaped our lives.”',
-    scene3PhotoNote: '[TBD: Photography lighting & location attribution note]',
+    scene3PhotoNote: '[TBD: Photography attribution and lighting note.]',
     scene4DisplayQuote: '“Two Hearts. One Beautiful Beginning.”',
     scene4SubQuote: '“Join us as we celebrate this special chapter in our lives.”',
     scene8Heading: '“Your Presence Is Our Greatest Gift”',
     scene8Line1: '“Your presence and blessings will make our celebration even more special.”',
-    scene8Line2: '[TBD: With love and warm regards, Couple and our families.]',
+    scene8Line2: '“[TBD: With love and warm regards, Couple and our families.]”',
     footerLine:
-      '[TBD: Groom Full & Bride Full · Wedding Reception · Weekday, DD.MM.YYYY · Venue, City]'
+      '[TBD: Groom Full & Bride Full · Wedding Reception · Date · Venue, City]'
   },
 
   // 5. Venue & Google Maps Integration
@@ -82,17 +83,17 @@ export const WEDDING_EVENT = {
     name: '[TBD: Venue Hall Name]',
     tamilNameLine: '[TBD: Tamil Venue Name · Area, City]',
     shortLocation: '[TBD: Area, City, State, Country]',
-    fullAddressCopyText: '[TBD: Complete postal address copied to clipboard]',
-    landmark: '[TBD: Road / Landmark, Area, City – PIN]',
+    fullAddressCopyText: '[TBD: Full postal address]',
+    landmark: '[TBD: Street / Landmark, Area, City – PIN]',
     pinLabel: '[TBD: City · PIN XXXXXX]',
-    googleMapsQuery: '[TBD: URL-encoded venue query]',
+    googleMapsQuery: '',
     googlePlaceId: null,
-    googleMapsUrl: '[TBD: https://www.google.com/maps/search/?api=1&query=...]',
+    googleMapsUrl: '#scene-venue',
     schematicRoute: {
-      ariaLabel: '[TBD: Illustrated route map description]',
-      originLabel: '[TBD: Origin Bus Stand / Railway Station]',
-      midpointLabel: '[TBD: Landmark Approach Road]',
-      destinationTitle: '[TBD: Venue Hall Name]',
+      ariaLabel: 'Illustrated route map showing approach to reception venue',
+      originLabel: '[TBD: Origin Bus Stand / Rly Stn]',
+      midpointLabel: '[TBD: Approach Landmark Rd]',
+      destinationTitle: '[TBD: Venue Hall]',
       destinationSubtitle: '[TBD: Area · City]'
     }
   },
@@ -117,43 +118,39 @@ export const WEDDING_EVENT = {
 
   // 7. Photographs, Gallery Crops, Monogram & Intro Film Settings
   assets: {
-    monogramImage: 'assets/icons/monogram.png',
+    monogramImage: 'assets/icons/monogram-placeholder.svg',
     introFilm: {
       enabled: false,
       movSrc: 'assets/film/couple-walk-alpha.mov',
       webmSrc: 'assets/film/couple-walk-alpha.webm',
       width: 708,
       height: 825,
-      ariaLabel: '[TBD: Opening walking film description]'
+      ariaLabel: 'Opening walking film animation'
     },
     heroPortrait: {
-      src: 'assets/images/hero-couple.webp',
-      fallbackSrc: 'assets/images/hero-couple.jpg',
-      alt: '[TBD: Couple hero portrait alt text]',
+      src: 'assets/images/placeholder-2x3.svg',
+      alt: 'Couple hero portrait placeholder (2:3)',
       width: 1080,
       height: 1620,
       objectPosition: 'center 18%'
     },
     groomPortrait: {
-      src: 'assets/images/groom-portrait.webp',
-      fallbackSrc: 'assets/images/groom-portrait.jpg',
-      alt: '[TBD: Groom solo portrait alt text]',
+      src: 'assets/images/placeholder-2x3.svg',
+      alt: 'Groom portrait placeholder (2:3)',
       width: 800,
       height: 1200,
       objectPosition: 'center center'
     },
     bridePortrait: {
-      src: 'assets/images/bride-portrait.webp',
-      fallbackSrc: 'assets/images/bride-portrait.jpg',
-      alt: '[TBD: Bride solo portrait alt text]',
+      src: 'assets/images/placeholder-2x3.svg',
+      alt: 'Bride portrait placeholder (2:3)',
       width: 800,
       height: 1200,
       objectPosition: 'center center'
     },
     couplePrimaryPortrait: {
-      src: 'assets/images/couple-primary.webp',
-      fallbackSrc: 'assets/images/couple-primary.jpg',
-      alt: '[TBD: Primary couple editorial portrait alt text]',
+      src: 'assets/images/placeholder-2x3.svg',
+      alt: 'Primary couple portrait placeholder (2:3)',
       width: 1080,
       height: 1620,
       objectPosition: 'center 15%',
@@ -162,25 +159,22 @@ export const WEDDING_EVENT = {
     galleryCrops: {
       hands: {
         tabLabel: 'Hands & Mehendi',
-        src: 'assets/images/detail-hands.webp',
-        fallbackSrc: 'assets/images/detail-hands.jpg',
-        alt: '[TBD: Hands and mehendi detail alt text]',
+        src: 'assets/images/placeholder-5x4.svg',
+        alt: 'Detail crop placeholder I (5:4)',
         caption: 'Detail I · Clasped Hands, Mehendi & Bangles',
         objectPosition: 'center center'
       },
       closeup: {
         tabLabel: 'Together',
-        src: 'assets/images/detail-closeup.webp',
-        fallbackSrc: 'assets/images/detail-closeup.jpg',
-        alt: '[TBD: Couple close-up detail alt text]',
-        caption: '[TBD: Detail II · Couple — Together]',
+        src: 'assets/images/placeholder-5x4.svg',
+        alt: 'Detail crop placeholder II (5:4)',
+        caption: 'Detail II · [TBD: Couple] — Together',
         objectPosition: 'center center'
       },
       rings: {
         tabLabel: 'The Rings',
-        src: 'assets/images/detail-rings.webp',
-        fallbackSrc: 'assets/images/detail-rings.jpg',
-        alt: '[TBD: Wedding rings detail alt text]',
+        src: 'assets/images/placeholder-5x4.svg',
+        alt: 'Detail crop placeholder III (5:4)',
         caption: 'Detail III · The Rings',
         objectPosition: 'center center'
       }

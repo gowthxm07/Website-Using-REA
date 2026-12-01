@@ -1,12 +1,11 @@
 /**
- * Application Entrypoint (Milestone 3A Foundation)
- * Scene hydration, navigation, countdown, calendar, interactions, and motion
- * controllers will be wired here in Milestones 3B–3D.
+ * Application Entrypoint (Milestone 3B — Static Shell & Layout Hydration)
+ * Interactive controllers (countdown, calendar, lightbox, Tamil toggle, drawer)
+ * and GSAP/Lenis motion choreography will be wired in Milestones 3C and 3D.
  */
 import { WEDDING_EVENT } from './config.js';
+import { hydrateEventContent } from './hydrate.js';
 
 window.addEventListener('DOMContentLoaded', () => {
-  if (WEDDING_EVENT?.event?.pageTitle && !WEDDING_EVENT.event.pageTitle.startsWith('[TBD')) {
-    document.title = WEDDING_EVENT.event.pageTitle;
-  }
+  hydrateEventContent(WEDDING_EVENT);
 });
