@@ -1,0 +1,169 @@
+/* ==========================================================================
+   SHARED EDITORIAL LAYOUT, CONTAINERS, TYPOGRAPHY & BUTTONS
+   ========================================================================== */
+
+.section-shell {
+  position: relative;
+  padding: var(--space-section-y) var(--space-container-x);
+  overflow: hidden;
+}
+
+.bg-ivory {
+  background-color: var(--color-ivory);
+}
+
+.bg-cream {
+  background-color: var(--color-cream);
+}
+
+.bg-transition-ivory-cream {
+  background: linear-gradient(180deg, var(--color-ivory) 0%, var(--color-cream) 100%);
+}
+
+.container-editorial {
+  max-width: var(--max-w-editorial);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.container-reading {
+  max-width: var(--max-w-reading);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow-tag {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-botanical);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow-tag::before,
+.eyebrow-tag::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background-color: var(--color-gold);
+  display: inline-block;
+}
+
+.editorial-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--color-charcoal);
+}
+
+.ornamental-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 1.75rem auto;
+  max-width: 280px;
+  color: var(--color-gold);
+}
+
+.ornamental-rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+/* Primary & Secondary CTA Buttons */
+.btn-primary-botanical {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background-color: var(--color-botanical);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-botanical);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out-expo), background-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 20px -6px rgba(70, 87, 71, 0.35);
+  min-height: 46px;
+}
+
+.btn-primary-botanical:hover {
+  background-color: var(--color-botanical-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -6px rgba(70, 87, 71, 0.45);
+}
+
+.btn-secondary-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background-color: rgba(248, 245, 238, 0.9);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-gold);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out-expo), background-color 0.25s ease;
+  min-height: 46px;
+}
+
+.btn-secondary-gold:hover {
+  background-color: var(--color-gold-subtle);
+  transform: translateY(-2px);
+}
+
+/* Shared Pill & Tab Controls */
+.tamil-blessing-pill {
+  font-family: var(--font-tamil);
+  font-size: var(--text-xs);
+  color: var(--color-botanical);
+  letter-spacing: 0.04em;
+  background: var(--color-botanical-soft);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(70, 87, 71, 0.18);
+}
+
+.crop-tab-btn {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-gold-line);
+  background: var(--color-ivory);
+  color: var(--color-charcoal-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.crop-tab-btn.active {
+  background: var(--color-botanical);
+  color: var(--color-ivory);
+  border-color: var(--color-botanical);
+}
+
+@media (max-width: 520px) {
+  .hide-xs {
+    display: none !important;
+  }
+}

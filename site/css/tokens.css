@@ -1,0 +1,69 @@
+/* ==========================================================================
+   DESIGN TOKENS & SYSTEM VARIABLES
+   Exact reconstruction of reference design system
+   ========================================================================== */
+
+:root {
+  /* Mandatory Palette */
+  --color-ivory: #F8F5EE;
+  --color-cream: #F1EBDD;
+  --color-gold: #C5A46D;
+  --color-gold-dark: #9E7E47;
+  --color-gold-line: rgba(197, 164, 109, 0.38);
+  --color-gold-subtle: rgba(197, 164, 109, 0.14);
+  --color-botanical: #465747;
+  --color-botanical-dark: #334134;
+  --color-botanical-soft: rgba(70, 87, 71, 0.10);
+  --color-charcoal: #302E2A;
+  --color-charcoal-muted: rgba(48, 46, 42, 0.76);
+  --color-charcoal-subtle: rgba(48, 46, 42, 0.56);
+  --color-rose: #D9B5A8;
+  --color-rose-soft: rgba(217, 181, 168, 0.24);
+  --color-surface-card: rgba(248, 245, 238, 0.88);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif-alt: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-tamil: 'Noto Serif Tamil', 'Cormorant Garamond', Georgia, serif;
+
+  /* Fluid Responsive Typography (CSS clamp) */
+  --text-2xs: clamp(0.68rem, 0.64rem + 0.18vw, 0.76rem);
+  --text-xs: clamp(0.75rem, 0.71rem + 0.2vw, 0.84rem);
+  --text-sm: clamp(0.84rem, 0.80rem + 0.22vw, 0.95rem);
+  --text-base: clamp(0.96rem, 0.92rem + 0.25vw, 1.08rem);
+  --text-md: clamp(1.1rem, 1.02rem + 0.4vw, 1.28rem);
+  --text-lg: clamp(1.28rem, 1.14rem + 0.65vw, 1.62rem);
+  --text-xl: clamp(1.55rem, 1.32rem + 1.1vw, 2.2rem);
+  --text-2xl: clamp(1.95rem, 1.6rem + 1.75vw, 3.05rem);
+  --text-3xl: clamp(2.35rem, 1.85rem + 2.5vw, 3.85rem);
+  --text-hero-name: clamp(2.55rem, 1.9rem + 3.6vw, 4.85rem);
+  --text-date-giant: clamp(5.2rem, 3.8rem + 7vw, 9.8rem);
+
+  /* Spacing & Radii */
+  --space-section-y: clamp(4.25rem, 3rem + 5.5vw, 7.75rem);
+  --space-container-x: clamp(1.15rem, 0.75rem + 2.5vw, 3.5rem);
+  --max-w-editorial: 1120px;
+  --max-w-reading: 760px;
+  --radius-arch: 999px 999px 20px 20px;
+  --radius-card: 18px;
+  --radius-sm: 10px;
+  --radius-pill: 9999px;
+
+  /* Shadows & Borders */
+  --shadow-editorial: 0 22px 50px -16px rgba(48, 46, 42, 0.11), 0 4px 16px -4px rgba(48, 46, 42, 0.05);
+  --shadow-float: 0 12px 32px -8px rgba(48, 46, 42, 0.10);
+  --border-gold: 1px solid var(--color-gold-line);
+  --border-subtle: 1px solid rgba(48, 46, 42, 0.10);
+
+  /* Motion Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom angle property for conic-gradient monogram sweep */
+@property --kv-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}

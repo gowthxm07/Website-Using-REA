@@ -1,0 +1,18 @@
+# Phase 1 investigation artifacts (preserved locally, excluded from repository commits)
+reference_site_raw.html
+REVERSE_ENGINEERING_REPORT.md
+extracted/
+screenshots/
+tools/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Optional local tooling / Vercel CLI
+.vercel/
+node_modules/
