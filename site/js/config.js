@@ -53,7 +53,7 @@ export const WEDDING_EVENT = {
     utcEnd: '20270312T000000Z',
     venueName: 'Malaiyur Sri Kalyana Kanakagiri Velayutha Swamy Temple',
     venueAddress: null,
-    googleMapsUrl: null
+    googleMapsUrl: 'https://maps.app.goo.gl/krfHSuRDP8G7ahuP9'
   },
 
   // 2B. Independent Wedding Reception Schedule & Venue (Nalam Mahal)

@@ -818,6 +818,10 @@
   padding-bottom: 1.35rem;
 }
 
+.venue-ceremony-block .venue-action-row {
+  margin-top: 0.65rem;
+}
+
 .venue-reception-block {
   padding-top: 1.35rem;
   border-top: 1px solid var(--color-gold-line);

@@ -528,6 +528,7 @@
               <div id="ceremony-map-action-row" class="venue-action-row" hidden aria-hidden="true">
                 <a
                   id="link-ceremony-maps"
+                  data-bind-href="event.googleMapsUrl"
                   href="#scene-venue"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -535,7 +536,11 @@
                   hidden
                   aria-disabled="true"
                 >
-                  <span>Temple Directions</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>Get Temple Directions</span>
                 </a>
               </div>
             </div>
