@@ -1,0 +1,62 @@
+<section id="scene-datetime" class="section-shell bg-ivory" aria-labelledby="heading-reception-schedule">
+      <div class="container-reading">
+        <div class="date-monument-card reveal-item">
+          <span class="eyebrow-tag">Mark Your Calendar</span>
+          <h2 id="heading-reception-schedule" class="sr-only">Reception Date and Time</h2>
+
+          <div style="margin: 0.5rem 0 1.25rem;">
+            <span class="date-weekday-label">SATURDAY</span>
+            <span class="date-sculptural-14">14</span>
+            <span class="date-month-year-label">11 · 2026</span>
+            <div class="date-time-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <span>6:00 PM – 9:00 PM</span>
+            </div>
+          </div>
+
+          <!-- Live Countdown Grid -->
+          <div id="countdown-grid-container" class="countdown-boxes-grid" role="timer" aria-live="polite" aria-label="Countdown to Kavin and Vinitha's Wedding Reception">
+            <div class="countdown-unit-card">
+              <span id="cd-days" class="countdown-digit">00</span>
+              <span class="countdown-unit-name">Days</span>
+            </div>
+            <div class="countdown-unit-card">
+              <span id="cd-hours" class="countdown-digit">00</span>
+              <span class="countdown-unit-name">Hours</span>
+            </div>
+            <div class="countdown-unit-card">
+              <span id="cd-minutes" class="countdown-digit">00</span>
+              <span class="countdown-unit-name">Minutes</span>
+            </div>
+            <div class="countdown-unit-card">
+              <span id="cd-seconds" class="countdown-digit">00</span>
+              <span class="countdown-unit-name">Seconds</span>
+            </div>
+          </div>
+
+          <!-- Ongoing / Completed Lifecycle State Banner -->
+          <div id="countdown-lifecycle-banner" class="countdown-state-banner" role="status" aria-live="polite"></div>
+
+          <p class="tz-caption">
+            Synchronized to India Standard Time (<code>Asia/Kolkata</code> · UTC+05:30) · Saturday, 14.11.2026, 6:00 PM to 9:00 PM IST
+          </p>
+
+          <!-- Interactive State Verification Switcher (Allows testing Upcoming / Ongoing / Completed states) -->
+          <div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; align-items: center;">
+            <span style="font-size: var(--text-2xs); color: var(--color-charcoal-subtle); text-transform: uppercase; letter-spacing: 0.1em;">Timer Mode:</span>
+            <button type="button" id="btn-timer-live" class="crop-tab-btn active" onclick="setTimerPreviewMode('live')">
+              Live IST Clock
+            </button>
+            <button type="button" id="btn-timer-ongoing" class="crop-tab-btn" onclick="setTimerPreviewMode('ongoing')">
+              Preview “Event Ongoing”
+            </button>
+            <button type="button" id="btn-timer-completed" class="crop-tab-btn" onclick="setTimerPreviewMode('completed')">
+              Preview “Completed”
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>

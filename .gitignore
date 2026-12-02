@@ -1,18 +1,32 @@
-# Phase 1 investigation artifacts (preserved locally, excluded from repository commits)
+# Reference couple raw binaries / full inline-base64 capture (kept local, excluded from public GitHub)
 reference_site_raw.html
-REVERSE_ENGINEERING_REPORT.md
-extracted/
-screenshots/
-tools/
+extracted/assets/
+extracted/script_4.js
 
-# OS & Editor files
+# Secrets & environment
+.env
+.env.*
+
+# Dependencies & runtime caches
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.cache/
+
+# Temporary render frames, validation media & browser/test profiles
+*.tmp
+temp_photos/
+chrome-profile/
+playwright-report/
+test-results/
+
+# Local development & OS artifacts
+*.log
+npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
-*.log
 .vscode/
 .idea/
-
-# Optional local tooling / Vercel CLI
 .vercel/
-node_modules/

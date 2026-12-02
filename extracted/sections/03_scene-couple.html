@@ -1,0 +1,74 @@
+<section id="scene-couple" class="section-shell bg-ivory" aria-labelledby="heading-the-couple">
+      <div class="container-editorial">
+        <div style="text-align: center; margin-bottom: 2.5rem;" class="reveal-item">
+          <span class="eyebrow-tag">Portrait of Togetherness</span>
+          <h2 id="heading-the-couple" class="editorial-heading">Kavin &amp; Vinitha</h2>
+        </div>
+
+        <div class="couple-editorial-spread">
+          <!-- Primary Portrait with Generous Margins -->
+          <figure class="couple-main-portrait-card reveal-item">
+            <div class="couple-clip-frame">
+              <img
+                id="couple-primary-img"
+                src="data:image/jpeg;base64,[BASE64_IMAGE_DATA_TRUNCATED]"
+                alt="R. Kavin Kumar and A. Vinitha seated together, smiling"
+                width="1080"
+                height="1620"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="couple-caption-bar">
+              <span class="couple-caption-title">Kavin &amp; Vinitha</span>
+              <button type="button" class="crop-tab-btn" onclick="openLightboxModal()">
+                Inspect Full Portrait
+              </button>
+            </figcaption>
+          </figure>
+
+          <!-- Secondary Layered Photographic Detail & Editorial Story -->
+          <div class="couple-secondary-col">
+            <div class="detail-layer-card reveal-item" id="parallax-detail-card">
+              <div class="detail-crop-viewport">
+                <img
+                  id="secondary-crop-img"
+                  src="data:image/jpeg;base64,[BASE64_IMAGE_DATA_TRUNCATED]"
+                  alt="Kavin and Vinitha holding hands, showing bridal mehendi and bangles"
+                  width="1000"
+                  height="800"
+                  loading="lazy"
+                />
+              </div>
+              <div class="crop-switcher-group">
+                <span id="secondary-crop-caption" style="font-family: var(--font-display); font-style: italic; font-size: var(--text-md); color: var(--color-charcoal);">
+                  Detail I · Clasped Hands, Mehendi &amp; Bangles
+                </span>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                  <button type="button" id="btn-crop-hands" class="crop-tab-btn active" onclick="switchEditorialCrop('hands')">
+                    Hands &amp; Mehendi
+                  </button>
+                  <button type="button" id="btn-crop-closeup" class="crop-tab-btn" onclick="switchEditorialCrop('closeup')">
+                    Together
+                  </button>
+                  <button type="button" id="btn-crop-groom" class="crop-tab-btn" onclick="switchEditorialCrop('groom')">
+                    The Rings
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-story-note reveal-item">
+              <p style="font-size: var(--text-2xs); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-botanical); margin-bottom: 0.45rem;">
+                Saturday Evening · Karur
+              </p>
+              <p style="font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.55; color: var(--color-charcoal); margin-bottom: 0.85rem;">
+                “Every shared smile and quiet promise has led us to this evening of gratitude, surrounded by the elders, relatives, and friends who shaped our lives.”
+              </p>
+              <p style="font-size: var(--text-xs); color: var(--color-charcoal-subtle);">
+                Photographed in natural temple light · Softly brightened for natural skin tones.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

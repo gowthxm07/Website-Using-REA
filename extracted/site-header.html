@@ -1,0 +1,66 @@
+<header class="site-header" aria-label="Invitation navigation">
+    <div class="nav-bar-inner">
+      <a href="#scene-opening" class="nav-monogram-link" aria-label="Kavin and Vinitha Wedding Reception Home">
+        <span class="nav-monogram-badge" aria-hidden="true">KV</span>
+        <span class="nav-couple-short">Kavin &amp; Vinitha</span>
+      </a>
+
+      <nav class="nav-links-desktop" aria-label="Section navigation">
+        <a href="#scene-opening" class="nav-item-link active" data-scene-link="scene-opening">Opening</a>
+        <a href="#scene-message" class="nav-item-link" data-scene-link="scene-message">Invitation</a>
+        <a href="#scene-couple" class="nav-item-link" data-scene-link="scene-couple">The Couple</a>
+        <a href="#scene-datetime" class="nav-item-link" data-scene-link="scene-datetime">Date &amp; Time</a>
+        <a href="#scene-venue" class="nav-item-link" data-scene-link="scene-venue">Venue</a>
+        <a href="#scene-family" class="nav-item-link" data-scene-link="scene-family">Families</a>
+        <a href="#scene-closing" class="nav-item-link" data-scene-link="scene-closing">Calendar</a>
+      </nav>
+
+      <div class="nav-utility-group">
+        <button type="button" id="btn-mobile-menu" class="mobile-menu-toggle" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Drawer -->
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile section navigation">
+      <div class="mobile-nav-grid">
+        <a href="#scene-opening" class="mobile-nav-link" onclick="closeMobileNav()">
+          <span>01 · Opening</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#scene-message" class="mobile-nav-link" onclick="closeMobileNav()">
+          <span>02 · Message</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#scene-couple" class="mobile-nav-link" onclick="closeMobileNav()">
+          <span>03 · The Couple</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#scene-announcement" class="mobile-nav-link" onclick="closeMobileNav()">
+          <span>04 · Celebration</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#scene-datetime" class="mobile-nav-link" onclick="closeMobileNav()">
+          <span>05 · Date &amp; Time</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#scene-venue" class="mobile-nav-link" onclick="closeMobileNav()">
+          <span>06 · Venue &amp; Map</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#scene-family" class="mobile-nav-link" onclick="closeMobileNav()">
+          <span>07 · Families</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#scene-closing" class="mobile-nav-link" onclick="closeMobileNav()">
+          <span>08 · Add to Calendar</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </header>
