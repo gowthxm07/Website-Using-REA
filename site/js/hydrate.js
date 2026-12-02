@@ -156,15 +156,15 @@ export function resolveGoogleMapsUrl(venue) {
   return '#scene-venue';
 }
 
-function hydrateSchematicRoute(venue) {
-  const route = venue?.schematicRoute;
+function hydrateSchematicRoute(reception) {
+  const route = reception?.schematicRoute;
   if (!route) return;
 
-  setText('[data-bind="venue.schematicRoute.originLabel"]', route.originLabel);
-  setText('[data-bind="venue.schematicRoute.midpointLabel"]', route.midpointLabel);
-  setText('[data-bind="venue.schematicRoute.destinationTitle"]', route.destinationTitle);
-  setText('[data-bind="venue.schematicRoute.destinationSubtitle"]', route.destinationSubtitle);
-  setText('[data-bind="venue.schematicRoute.travelNote"]', route.travelNote);
+  setText('[data-bind="reception.schematicRoute.originLabel"]', route.originLabel);
+  setText('[data-bind="reception.schematicRoute.midpointLabel"]', route.midpointLabel);
+  setText('[data-bind="reception.schematicRoute.destinationTitle"]', route.destinationTitle);
+  setText('[data-bind="reception.schematicRoute.destinationSubtitle"]', route.destinationSubtitle);
+  setText('[data-bind="reception.schematicRoute.travelNote"]', route.travelNote);
 
   const mapCanvas = document.querySelector('.schematic-map-canvas');
   if (mapCanvas && route.ariaLabel) {
@@ -219,7 +219,7 @@ function hydrateSchematicRoute(venue) {
 
 export function hydrateEventContent(eventConfig) {
   if (!eventConfig) return;
-  const { features, couple, event, reception, copy, venue, families, assets } = eventConfig;
+  const { features, couple, event, reception, copy, families, assets } = eventConfig;
 
   // Document metadata
   if (event?.pageTitle) document.title = event.pageTitle;
@@ -255,28 +255,81 @@ export function hydrateEventContent(eventConfig) {
   setText('[data-bind="couple.groomFull"]', couple?.groomFull);
   setText('[data-bind="couple.brideFull"]', couple?.brideFull);
 
-  // Event (Wedding Ceremony) & Reception schedule bindings
+  // Event (Wedding Ceremony) schedule & venue bindings
   setText('[data-bind="event.typeLabel"]', event?.typeLabel);
   setText('[data-bind="event.ceremonyTitle"]', event?.ceremonyTitle || 'Wedding Ceremony');
-  setText('[data-bind="event.dateAndCity"]', `${event?.compactDate} · ${event?.cityShort}`);
+  setText('[data-bind="event.heroMetaLine"]', event?.heroMetaLine || `${event?.compactDate} · ${event?.fullDateDisplay}`);
+  setText('[data-bind="event.heroVenueBtnLabel"]', event?.heroVenueBtnLabel || 'Venues & Directions');
   setText('[data-bind="event.spacedDate"]', event?.spacedDate);
   setText('[data-bind="event.weekdayLabel"]', event?.weekdayLabel);
   setText('[data-bind="event.dayNumber"]', event?.dayNumber);
   setText('[data-bind="event.monthYearLabel"]', event?.monthYearLabel);
   setText('[data-bind="event.timeRangeDisplay"]', `${event?.timeRangeDisplay} ${event?.timeZoneLabel || 'IST'}`);
-  setText('[data-bind="event.venueBtnLabel"]', `${venue?.name} · ${event?.cityShort}`);
   setText(
     '[data-bind="event.tzCaptionDate"]',
-    `Wedding ${event?.weekdayLabel}, ${event?.compactDate} · ${event?.timeRangeDisplay} ${event?.timeZoneLabel}`
+    `${event?.weekdayLabel}, ${event?.compactDate} · ${event?.timeRangeDisplay} ${event?.timeZoneLabel || 'IST'}`
   );
-  setText('[data-bind="event.venueDateLine"]', `${event?.weekdayLabel}, ${event?.compactDate}`);
-  setText('[data-bind="event.venueTimeLine"]', `${event?.timeRangeDisplay} ${event?.timeZoneLabel}`);
+  setText('[data-bind="event.venueDateLine"]', event?.fullDateDisplay || `${event?.weekdayLabel}, ${event?.compactDate}`);
+  setText('[data-bind="event.venueTimeLine"]', `${event?.timeRangeDisplay} ${event?.timeZoneLabel || 'IST'}`);
+  setText('[data-bind="event.venueName"]', event?.venueName);
+  setText(
+    '[data-bind="event.scheduleSummary"]',
+    `${event?.fullDateDisplay} | ${event?.timeRangeDisplay} ${event?.timeZoneLabel || 'IST'}`
+  );
 
+  const cerAddressEl = document.querySelector('[data-bind="event.venueAddress"]');
+  if (cerAddressEl) {
+    if (!isPlaceholderValue(event?.venueAddress)) {
+      cerAddressEl.textContent = event.venueAddress.trim();
+      cerAddressEl.hidden = false;
+    } else {
+      cerAddressEl.textContent = '';
+      cerAddressEl.hidden = true;
+    }
+  }
+
+  const cerMapsLink = document.getElementById('link-ceremony-maps');
+  const cerActionRow = document.getElementById('ceremony-map-action-row');
+  const hasCeremonyMap = Boolean(
+    event?.googleMapsUrl && !isPlaceholderValue(event.googleMapsUrl) && event.googleMapsUrl.startsWith('http')
+  );
+  if (cerMapsLink) {
+    if (hasCeremonyMap) {
+      cerMapsLink.setAttribute('href', event.googleMapsUrl);
+      cerMapsLink.hidden = false;
+      cerMapsLink.removeAttribute('aria-disabled');
+    } else {
+      cerMapsLink.setAttribute('href', '#scene-venue');
+      cerMapsLink.hidden = true;
+      cerMapsLink.setAttribute('aria-disabled', 'true');
+    }
+  }
+  if (cerActionRow) {
+    cerActionRow.hidden = !hasCeremonyMap;
+    cerActionRow.setAttribute('aria-hidden', hasCeremonyMap ? 'false' : 'true');
+  }
+
+  // Reception schedule, venue & Google Maps bindings
   if (reception) {
     setText('[data-bind="reception.title"]', reception.title);
-    setText('[data-bind="reception.dateLine"]', `${reception.weekdayLabel}, ${reception.compactDate}`);
-    setText('[data-bind="reception.timeLine"]', `${reception.timeRangeDisplay} ${reception.timeZoneLabel}`);
+    setText('[data-bind="reception.dateLine"]', reception.fullDateDisplay || `${reception.weekdayLabel}, ${reception.compactDate}`);
+    setText('[data-bind="reception.timeLine"]', `${reception.timeRangeDisplay} ${reception.timeZoneLabel || 'IST'}`);
     setText('[data-bind="reception.venueName"]', reception.venueName);
+    setText(
+      '[data-bind="reception.scheduleSummary"]',
+      `${reception.fullDateDisplay} | ${reception.timeRangeDisplay} ${reception.timeZoneLabel || 'IST'}`
+    );
+    setText('[data-bind="reception.shortLocation"]', reception.shortLocation);
+    setText('[data-bind="reception.landmark"]', reception.landmark);
+    setText('[data-bind="reception.accessNotes"]', reception.accessNotes);
+    setText('[data-bind="reception.pinLabel"]', reception.pinLabel);
+
+    const mapsHref = resolveGoogleMapsUrl(reception);
+    document.querySelectorAll('[data-bind-href="reception.googleMapsUrl"]').forEach((link) => {
+      link.setAttribute('href', mapsHref);
+    });
+
+    hydrateSchematicRoute(reception);
   }
 
   // Copy bindings
@@ -294,20 +347,6 @@ export function hydrateEventContent(eventConfig) {
   setText('[data-bind="copy.scene8Line1"]', copy?.scene8Line1);
   setText('[data-bind="copy.scene8Line2"]', copy?.scene8Line2);
   setText('[data-bind="copy.footerLine"]', copy?.footerLine);
-
-  // Venue & Google Maps bindings
-  setText('[data-bind="venue.name"]', venue?.name);
-  setText('[data-bind="venue.shortLocation"]', venue?.shortLocation);
-  setText('[data-bind="venue.landmark"]', venue?.landmark);
-  setText('[data-bind="venue.accessNotes"]', venue?.accessNotes);
-  setText('[data-bind="venue.pinLabel"]', venue?.pinLabel);
-
-  const mapsHref = resolveGoogleMapsUrl(venue);
-  document.querySelectorAll('[data-bind-href="venue.googleMapsUrl"]').forEach((link) => {
-    link.setAttribute('href', mapsHref);
-  });
-
-  hydrateSchematicRoute(venue);
 
   // Families bindings
   setText('[data-bind="families.eyebrow"]', families?.eyebrow);

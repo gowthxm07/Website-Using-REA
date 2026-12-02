@@ -247,13 +247,14 @@ function initVenueInteractions(eventConfig) {
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
       copyTextToClipboard(
-        eventConfig?.venue?.fullAddressCopyText,
-        'Venue address copied to clipboard.'
+        eventConfig?.reception?.venueAddress,
+        'Reception venue address copied to clipboard.'
       );
     });
   }
 
   const mapLinks = [
+    document.getElementById('link-ceremony-maps'),
     document.getElementById('link-google-maps-directions'),
     document.getElementById('link-google-maps-schematic')
   ].filter(Boolean);
@@ -270,7 +271,7 @@ function initVenueInteractions(eventConfig) {
       const currentHref = link.getAttribute('href');
       if (!isValidExternalUrl(currentHref)) {
         evt.preventDefault();
-        showToast('Google Maps directions will be available once the venue link is configured.');
+        showToast('Google Maps directions for this venue are not configured yet.');
       }
     });
   });

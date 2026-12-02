@@ -6,7 +6,7 @@
   <title>Praveen S &amp; Swathi N — Wedding Invitation · 12.03.2027</title>
   <meta
     name="description"
-    content="Wedding invitation for Praveen Sengodan and Swathi Nachimuthu on Friday, 12 March 2027 at Nalam Mahal, NH 44, Malaikovilur, Aravakurichi, Karur District, Tamil Nadu."
+    content="Wedding invitation for Praveen Sengodan and Swathi Nachimuthu on Friday, 12 March 2027 — Wedding Ceremony at Malaiyur Sri Kalyana Kanakagiri Velayutha Swamy Temple and Reception at Nalam Mahal, Karur District."
   />
 
   <link rel="icon" type="image/png" href="assets/icons/ps-logo.png" />
@@ -46,20 +46,6 @@
   <div id="kv-intro" class="kv-intro-overlay" aria-hidden="true">
     <div class="kv-monogram"></div>
     <p class="kv-intro-date" data-bind="event.spacedDate">12 &middot; 03 &middot; 2027</p>
-  </div>
-
-  <!-- Opening Walking Film Overlay -->
-  <div id="kv-film" class="kv-film-overlay">
-    <video
-      id="kv-film-video"
-      muted
-      playsinline
-      preload="none"
-      width="708"
-      height="825"
-      aria-label="Opening silhouette walking film for Praveen and Swathi"
-    ></video>
-    <button type="button" id="kv-film-skip" class="kv-film-skip">Skip &rsaquo;</button>
   </div>
 
   <!-- Top Scroll Progress Indicator -->
@@ -168,7 +154,7 @@
 
             <div class="hero-reception-meta reveal-item">
               <p class="hero-reception-title" data-bind="event.typeLabel">Wedding Ceremony &amp; Reception</p>
-              <p class="hero-reception-date-loc" data-bind="event.dateAndCity">12.03.2027 &middot; Karur District</p>
+              <p class="hero-reception-date-loc" data-bind="event.heroMetaLine">12.03.2027 &middot; Friday</p>
             </div>
 
             <div class="hero-actions-row reveal-item">
@@ -176,7 +162,7 @@
                 <span>Schedule &amp; Countdown</span>
               </a>
               <a href="#scene-venue" class="btn-secondary-gold">
-                <span data-bind="event.venueBtnLabel">Nalam Mahal &middot; Karur District</span>
+                <span data-bind="event.heroVenueBtnLabel">Venues &amp; Directions</span>
               </a>
             </div>
 
@@ -239,7 +225,7 @@
           </p>
 
           <p class="invitation-body-serif" data-bind="copy.scene2BodyQuote">
-            &ldquo;Join us in blessing Praveen S and Swathi N on Friday, 12 March 2027 at Nalam Mahal as they begin their life together, followed by the wedding reception in the afternoon.&rdquo;
+            &ldquo;Join us in blessing Praveen S and Swathi N on Friday, 12 March 2027 at Malaiyur Sri Kalyana Kanakagiri Velayutha Swamy Temple, followed by the wedding reception at Nalam Mahal.&rdquo;
           </p>
 
           <!-- English-Only Website: Collapsible Tamil panel omitted -->
@@ -373,12 +359,12 @@
             </div>
 
             <div class="editorial-story-note reveal-item">
-              <p class="story-eyebrow" data-bind="copy.scene3StoryEyebrow">FRIDAY &middot; 12 MARCH 2027 &middot; NALAM MAHAL</p>
+              <p class="story-eyebrow" data-bind="copy.scene3StoryEyebrow">FRIDAY &middot; 12 MARCH 2027 &middot; CEREMONY &amp; RECEPTION</p>
               <p class="story-quote" data-bind="copy.scene3StoryQuote">
                 &ldquo;Surrounded by our parents, relatives, and dear friends, we look forward to sharing this auspicious morning and celebratory afternoon with you.&rdquo;
               </p>
               <p class="story-photo-note" data-bind="copy.scene3PhotoNote">
-                Wedding Ceremony 4:30 AM – 5:30 AM IST &middot; Reception 12:30 PM – 3:00 PM IST &middot; Karur District, Tamil Nadu.
+                Wedding Ceremony 4:30 AM – 5:30 AM IST &middot; Reception 12:30 PM – 3:00 PM IST &middot; 12 March 2027.
               </p>
             </div>
           </div>
@@ -446,8 +432,8 @@
               <span class="schedule-event-label" data-bind="event.ceremonyTitle">Wedding Ceremony</span>
               <p class="schedule-event-time" data-bind="event.timeRangeDisplay">4:30 AM – 5:30 AM IST</p>
               <span class="schedule-event-meta">
-                <span data-bind="event.venueDateLine">FRIDAY, 12.03.2027</span> &middot;
-                <span data-bind="venue.name">Nalam Mahal</span>
+                <span data-bind="event.venueDateLine">12 March 2027</span> &middot;
+                <span data-bind="event.venueName">Malaiyur Sri Kalyana Kanakagiri Velayutha Swamy Temple</span>
               </span>
             </div>
 
@@ -455,7 +441,7 @@
               <span class="schedule-event-label" data-bind="reception.title">Wedding Reception</span>
               <p class="schedule-event-time" data-bind="reception.timeLine">12:30 PM – 3:00 PM IST</p>
               <span class="schedule-event-meta">
-                <span data-bind="reception.dateLine">FRIDAY, 12.03.2027</span> &middot;
+                <span data-bind="reception.dateLine">12 March 2027</span> &middot;
                 <span data-bind="reception.venueName">Nalam Mahal</span>
               </span>
             </div>
@@ -491,8 +477,10 @@
           <div id="countdown-lifecycle-banner" class="countdown-state-banner" role="status" aria-live="polite"></div>
 
           <p class="tz-caption">
-            Countdown to Wedding Ceremony &middot; India Standard Time (<code>Asia/Kolkata</code> &middot; UTC+05:30) &middot;
-            <span data-bind="event.tzCaptionDate">Wedding FRIDAY, 12.03.2027 &middot; 4:30 AM – 5:30 AM IST</span>
+            Countdown to Wedding Ceremony &middot;
+            <span data-bind="event.venueName">Malaiyur Sri Kalyana Kanakagiri Velayutha Swamy Temple</span> &middot;
+            <span data-bind="event.tzCaptionDate">FRIDAY, 12.03.2027 &middot; 4:30 AM – 5:30 AM IST</span>
+            (<code>Asia/Kolkata</code>)
           </p>
 
           <!-- Interactive State Verification Switcher -->
@@ -513,85 +501,102 @@
     </section>
 
     <!-- ====================================================================
-         SCENE 06 — VENUE & VERIFIED GOOGLE MAPS DIRECTIONS
+         SCENE 06 — VENUES & RECEPTION APPROACH SCHEMATIC
          ==================================================================== -->
     <section id="scene-venue" class="section-shell bg-cream" aria-labelledby="heading-celebrate-with-us">
       <div class="container-editorial">
         <div class="scene-section-header reveal-item">
-          <span class="eyebrow-tag">The Wedding &amp; Reception Venue</span>
+          <span class="eyebrow-tag">Wedding &amp; Reception Venues</span>
           <h2 id="heading-celebrate-with-us" class="editorial-heading">
             Celebrate With Us
           </h2>
         </div>
 
         <div class="venue-editorial-grid">
-          <!-- Left: Venue Information & Actions -->
+          <!-- Left: Independent Wedding Ceremony & Reception Venue Information -->
           <div class="venue-info-card reveal-item">
-            <div>
-              <h3 class="venue-title-serif" data-bind="venue.name">Nalam Mahal</h3>
-              <p class="venue-location-line" data-bind="venue.shortLocation">
-                NH 44, Malaikovilur, Aravakurichi, Karur District, Tamil Nadu 639109
+            <div class="venue-event-block venue-ceremony-block">
+              <span class="schedule-event-label" data-bind="event.ceremonyTitle">Wedding Ceremony</span>
+              <h3 class="venue-title-serif venue-ceremony-title" data-bind="event.venueName">
+                Malaiyur Sri Kalyana Kanakagiri Velayutha Swamy Temple
+              </h3>
+              <p class="venue-schedule-line" data-bind="event.scheduleSummary">
+                12 March 2027 | 4:30 AM – 5:30 AM IST
+              </p>
+              <p class="venue-location-line" data-bind="event.venueAddress" hidden></p>
+
+              <div id="ceremony-map-action-row" class="venue-action-row" hidden aria-hidden="true">
+                <a
+                  id="link-ceremony-maps"
+                  href="#scene-venue"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary-gold"
+                  hidden
+                  aria-disabled="true"
+                >
+                  <span>Temple Directions</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="venue-event-block venue-reception-block">
+              <span class="schedule-event-label" data-bind="reception.title">Wedding Reception</span>
+              <h3 class="venue-title-serif" data-bind="reception.venueName">Nalam Mahal</h3>
+              <p class="venue-schedule-line" data-bind="reception.scheduleSummary">
+                12 March 2027 | 12:30 PM – 3:00 PM IST
+              </p>
+              <p class="venue-location-line" data-bind="reception.shortLocation">
+                NH 44, Malaikovilur, Aravakurichi, Karur District, Tamil Nadu 639109.
               </p>
 
               <ul class="venue-meta-list">
                 <li class="venue-meta-item">
-                  <strong class="venue-meta-label">Date:</strong>
-                  <span data-bind="event.venueDateLine">FRIDAY, 12.03.2027</span>
-                </li>
-                <li class="venue-meta-item">
-                  <strong class="venue-meta-label">Ceremony:</strong>
-                  <span data-bind="event.venueTimeLine">4:30 AM – 5:30 AM IST</span>
-                </li>
-                <li class="venue-meta-item">
-                  <strong class="venue-meta-label">Reception:</strong>
-                  <span data-bind="reception.timeLine">12:30 PM – 3:00 PM IST</span>
-                </li>
-                <li class="venue-meta-item">
                   <strong class="venue-meta-label">Landmarks:</strong>
-                  <span data-bind="venue.landmark">
+                  <span data-bind="reception.landmark">
                     NH 44 (Srinagar–Kanyakumari Highway), near Panaiyampalayam / Nagampalli &middot; Sellaparaiamman Temple &amp; Arulmigu Sellandiamman Temple nearby.
                   </span>
                 </li>
                 <li class="venue-meta-item">
                   <strong class="venue-meta-label">Access:</strong>
-                  <span data-bind="venue.accessNotes">
+                  <span data-bind="reception.accessNotes">
                     Service road access outside venue &middot; Spacious parking available &middot; Allow buffer for moderate highway traffic.
                   </span>
                 </li>
               </ul>
-            </div>
 
-            <div class="venue-action-row">
-              <a
-                id="link-google-maps-directions"
-                data-bind-href="venue.googleMapsUrl"
-                href="https://maps.app.goo.gl/sPB45TzQ62jxrsXCA"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary-botanical"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span>Get Directions</span>
-              </a>
+              <div class="venue-action-row">
+                <a
+                  id="link-google-maps-directions"
+                  data-bind-href="reception.googleMapsUrl"
+                  href="https://maps.app.goo.gl/sPB45TzQ62jxrsXCA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary-botanical"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>Get Reception Directions</span>
+                </a>
 
-              <button type="button" id="btn-copy-venue" class="btn-secondary-gold">
-                <span>Copy Address</span>
-              </button>
+                <button type="button" id="btn-copy-venue" class="btn-secondary-gold">
+                  <span>Copy Reception Address</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Right: Resilient Architectural Route Schematic -->
+          <!-- Right: Resilient Architectural Reception Route Schematic -->
           <div class="venue-schematic-card reveal-item">
             <div>
               <div class="schematic-header">
-                <span class="schematic-title">Approach Schematic</span>
-                <span class="schematic-pin" data-bind="venue.pinLabel">Karur District &middot; PIN 639109</span>
+                <span class="schematic-title">Reception Venue Route &middot; Illustrative Schematic</span>
+                <span class="schematic-pin" data-bind="reception.pinLabel">Reception Venue &middot; Karur District &middot; PIN 639109</span>
               </div>
 
-              <div class="schematic-map-canvas" role="img" aria-label="Illustrative route schematic from Karur via NH 44 to Nalam Mahal">
+              <div class="schematic-map-canvas" role="img" aria-label="Illustrative reception venue route schematic from Karur via NH 44 to Nalam Mahal">
                 <svg viewBox="0 0 420 220" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="420" height="220" rx="12" fill="#F8F5EE"/>
                   <!-- Subtle Grid Lines -->
@@ -601,35 +606,35 @@
                   <path data-schematic-road="dash" d="M28 175C95 168 150 135 215 112C265 94 320 82 385 68" stroke="#465747" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
                   <!-- Origin Node -->
                   <circle id="schematic-origin-dot" cx="58" cy="171" r="7" fill="#465747"/>
-                  <text id="schematic-origin-text" x="44" y="198" fill="#302E2A" font-family="Manrope, sans-serif" font-size="11" font-weight="600" data-bind="venue.schematicRoute.originLabel">Karur</text>
+                  <text id="schematic-origin-text" x="44" y="198" fill="#302E2A" font-family="Manrope, sans-serif" font-size="11" font-weight="600" data-bind="reception.schematicRoute.originLabel">Karur</text>
                   <!-- Highway Route Node -->
                   <circle id="schematic-midpoint-dot" cx="198" cy="118" r="6" fill="#C5A46D"/>
-                  <text id="schematic-midpoint-text" x="172" y="148" fill="#302E2A" font-family="Manrope, sans-serif" font-size="10.5" data-bind="venue.schematicRoute.midpointLabel">NH 44 &middot; Malaikovilur</text>
+                  <text id="schematic-midpoint-text" x="172" y="148" fill="#302E2A" font-family="Manrope, sans-serif" font-size="10.5" data-bind="reception.schematicRoute.midpointLabel">NH 44 &middot; Malaikovilur</text>
                   <!-- Destination Venue Pin -->
                   <circle id="schematic-dest-halo" cx="318" cy="82" r="16" fill="rgba(197, 164, 109, 0.25)"/>
                   <circle id="schematic-dest-pin" cx="318" cy="82" r="8" fill="#465747" stroke="#F8F5EE" stroke-width="2"/>
                   <rect x="235" y="24" width="160" height="40" rx="8" fill="#302E2A"/>
-                  <text x="315" y="42" text-anchor="middle" fill="#F8F5EE" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="600" data-bind="venue.schematicRoute.destinationTitle">Nalam Mahal</text>
-                  <text x="315" y="56" text-anchor="middle" fill="#C5A46D" font-family="Manrope, sans-serif" font-size="9.5" data-bind="venue.schematicRoute.destinationSubtitle">Approx. 19.8 km &middot; ~26 mins</text>
+                  <text x="315" y="42" text-anchor="middle" fill="#F8F5EE" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="600" data-bind="reception.schematicRoute.destinationTitle">Nalam Mahal</text>
+                  <text x="315" y="56" text-anchor="middle" fill="#C5A46D" font-family="Manrope, sans-serif" font-size="9.5" data-bind="reception.schematicRoute.destinationSubtitle">Approx. 19.8 km &middot; ~26 mins</text>
                 </svg>
               </div>
 
-              <p class="schematic-travel-note" data-bind="venue.schematicRoute.travelNote">
-                Illustrative schematic only &middot; Karur &rarr; NH 44 &rarr; Nalam Mahal (Approx. 19.8 km, ~26 mins via NH 44)
+              <p class="schematic-travel-note" data-bind="reception.schematicRoute.travelNote">
+                Illustrative reception venue route only &middot; Karur &rarr; NH 44 &rarr; Nalam Mahal (Approx. 19.8 km, ~26 mins via NH 44). Directions to the wedding temple will be shared separately.
               </p>
             </div>
 
             <div class="schematic-footer">
-              <span>Opens directly in Google Maps app on iOS &amp; Android</span>
+              <span>Reception venue directions &middot; Google Maps</span>
               <a
                 id="link-google-maps-schematic"
-                data-bind-href="venue.googleMapsUrl"
+                data-bind-href="reception.googleMapsUrl"
                 href="https://maps.app.goo.gl/sPB45TzQ62jxrsXCA"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="schematic-nav-link"
               >
-                Launch Navigation &rarr;
+                Launch Reception Navigation &rarr;
               </a>
             </div>
           </div>
@@ -692,7 +697,7 @@
           </h2>
 
           <p class="invitation-body-serif closing-body" data-bind="copy.scene8Line1">
-            &ldquo;We look forward to welcoming you on Friday, 12 March 2027 at Nalam Mahal.&rdquo;
+            &ldquo;We look forward to welcoming you on Friday, 12 March 2027.&rdquo;
           </p>
 
           <p class="closing-valediction" data-bind="copy.scene8Line2">
@@ -701,7 +706,7 @@
 
           <div class="closing-signature-block">
             <p class="closing-couple-name" data-bind="couple.combinedShort">Praveen &amp; Swathi</p>
-            <p class="closing-date-loc" data-bind="event.dateAndCity">12.03.2027 &middot; Karur District</p>
+            <p class="closing-date-loc" data-bind="event.heroMetaLine">12.03.2027 &middot; Friday</p>
           </div>
 
           <!-- Dual Event Calendar Actions (.ics w/ 2 VEVENTs + Separate Google Calendar Links) -->
@@ -739,7 +744,7 @@
         </div>
 
         <footer class="site-footer">
-          <p data-bind="copy.footerLine">Praveen Sengodan &amp; Swathi Nachimuthu &middot; Friday, 12.03.2027 &middot; Nalam Mahal, Karur District</p>
+          <p data-bind="copy.footerLine">Praveen Sengodan &amp; Swathi Nachimuthu &middot; Friday, 12.03.2027 &middot; Wedding Ceremony &amp; Reception</p>
         </footer>
       </div>
     </section>

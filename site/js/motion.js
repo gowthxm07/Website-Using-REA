@@ -1,9 +1,8 @@
 /**
- * Motion Choreography & Three-Stage Opening Sequence (Milestone 3D)
+ * Motion Choreography & Opening Monogram Sequence
  * Orchestrates:
- *   Stage 1: Monogram conic-gradient sweep (#kv-intro)
- *   Stage 2: Optional alpha-channel walking film (#kv-film) with error/skip fallback
- *   Stage 3: Main invitation reveal + Lenis smooth scroll + GSAP ScrollTrigger + 3D tilt
+ *   Stage 1: PS monogram conic-gradient sweep (#kv-intro)
+ *   Stage 2: Direct reveal into main invitation + Lenis smooth scroll + GSAP ScrollTrigger + 3D tilt
  */
 
 let lenisInstance = null;
@@ -93,61 +92,22 @@ function initInteractive3DTilt(isTouchMobile, prefersReducedMotion) {
 }
 
 /* --------------------------------------------------------------------------
-   3. Three-Stage Opening Choreography (Monogram -> Film -> Main Reveal)
+   3. Opening Choreography (PS Monogram Intro -> Main Invitation Reveal)
    -------------------------------------------------------------------------- */
-function attachFilmSources(video, introFilmConfig) {
-  if (!video || !introFilmConfig) return null;
-  video.textContent = '';
-
-  if (introFilmConfig.ariaLabel) {
-    video.setAttribute('aria-label', introFilmConfig.ariaLabel);
-  }
-  if (introFilmConfig.width) video.width = introFilmConfig.width;
-  if (introFilmConfig.height) video.height = introFilmConfig.height;
-
-  const sources = [];
-  // Order: optional HEVC alpha MOV (Safari), VP9 alpha WebM (Chromium/Firefox), H.264 MP4 fallback
-  if (introFilmConfig.movSrc) {
-    const mov = document.createElement('source');
-    mov.src = introFilmConfig.movSrc;
-    mov.type = 'video/quicktime; codecs="hvc1"';
-    video.appendChild(mov);
-    sources.push(mov);
-  }
-  if (introFilmConfig.webmSrc) {
-    const webm = document.createElement('source');
-    webm.src = introFilmConfig.webmSrc;
-    webm.type = 'video/webm';
-    video.appendChild(webm);
-    sources.push(webm);
-  }
-  if (introFilmConfig.mp4Src) {
-    const mp4 = document.createElement('source');
-    mp4.src = introFilmConfig.mp4Src;
-    mp4.type = 'video/mp4';
-    video.appendChild(mp4);
-    sources.push(mp4);
-  }
-
-  return sources.length ? sources[sources.length - 1] : null;
-}
-
 export function initMonogramIntro(eventConfig) {
   const root = document.documentElement;
   const heroMark = document.querySelector('.hero-monogram');
   const closingMark = document.querySelector('.closing-monogram');
   const overlay = document.getElementById('kv-intro');
-  const film = document.getElementById('kv-film');
-  const video = document.getElementById('kv-film-video');
-  const skipBtn = document.getElementById('kv-film-skip');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const introFilmConfig = eventConfig?.assets?.introFilm;
+  const introConfig = eventConfig?.assets?.monogramIntro;
+  const introEnabled = introConfig ? introConfig.enabled !== false : true;
+  const durationMs = Number.isFinite(introConfig?.durationMs) ? introConfig.durationMs : 2600;
 
-  if (!root.classList.contains('kv-anim') || prefersReducedMotion) {
+  if (!root.classList.contains('kv-anim') || prefersReducedMotion || !introEnabled) {
     root.classList.remove('kv-anim', 'kv-intro', 'kv-revealing');
     root.style.overflow = '';
     if (overlay) overlay.remove();
-    if (film) film.remove();
     if (heroMark) heroMark.classList.add('is-drawing');
     if (closingMark) closingMark.classList.add('is-drawing');
     window.__kvIntroDone = true;
@@ -155,30 +115,22 @@ export function initMonogramIntro(eventConfig) {
   }
 
   let done = false;
-  let filmStarted = false;
-  let stage1TimerId = null;
-  let stage2TimerId = null;
+  let introTimerId = null;
 
   function onIntroKeydown(e) {
     if (done) return;
     if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-      if (!filmStarted) {
-        startFilm();
-      } else {
-        finishAll();
-      }
+      finishIntro();
     }
   }
 
-  function finishAll() {
+  function finishIntro() {
     if (done) return;
     done = true;
 
-    if (stage1TimerId) window.clearTimeout(stage1TimerId);
-    if (stage2TimerId) window.clearTimeout(stage2TimerId);
+    if (introTimerId) window.clearTimeout(introTimerId);
     window.removeEventListener('keydown', onIntroKeydown);
 
-    if (film) film.classList.add('is-leaving');
     root.classList.add('kv-revealing');
     if (overlay) overlay.classList.add('is-leaving');
     root.style.overflow = '';
@@ -193,67 +145,20 @@ export function initMonogramIntro(eventConfig) {
     window.setTimeout(() => {
       root.classList.remove('kv-intro');
       if (overlay) overlay.remove();
-      if (film) {
-        if (video && typeof video.pause === 'function') video.pause();
-        film.remove();
-      }
       refreshScrollTriggers();
-    }, 1250);
+    }, 900);
   }
 
-  function startFilm() {
-    if (filmStarted || done) return;
-    filmStarted = true;
-    if (stage1TimerId) window.clearTimeout(stage1TimerId);
-
-    if (overlay) overlay.classList.add('is-leaving');
-
-    const filmEnabled = Boolean(introFilmConfig?.enabled);
-    if (!filmEnabled || !film || !video) {
-      finishAll();
-      return;
-    }
-
-    const lastSource = attachFilmSources(video, introFilmConfig);
-    if (!lastSource) {
-      finishAll();
-      return;
-    }
-
-    video.preload = 'auto';
-    video.addEventListener('ended', finishAll, { once: true });
-    video.addEventListener('error', finishAll, { once: true });
-    lastSource.addEventListener('error', finishAll, { once: true });
-
-    try {
-      video.load();
-      const playing = video.play();
-      if (playing && typeof playing.catch === 'function') {
-        playing.catch(finishAll);
-      }
-    } catch (err) {
-      finishAll();
-      return;
-    }
-
-    // Safety timeout in case video stalls or fails silently
-    stage2TimerId = window.setTimeout(finishAll, 8000);
-  }
-
-  if (skipBtn) {
-    skipBtn.addEventListener('click', finishAll);
-  }
   window.addEventListener('keydown', onIntroKeydown);
 
-  // Stage 1: Draw the monogram
   const introMark = overlay ? overlay.querySelector('.kv-monogram') : null;
-  root.style.overflow = 'hidden';
   if (overlay && introMark) {
+    root.style.overflow = 'hidden';
     introMark.classList.add('is-drawing');
-    overlay.addEventListener('click', startFilm);
-    stage1TimerId = window.setTimeout(startFilm, 2700);
+    overlay.addEventListener('click', finishIntro);
+    introTimerId = window.setTimeout(finishIntro, durationMs);
   } else {
-    startFilm();
+    finishIntro();
   }
 }
 

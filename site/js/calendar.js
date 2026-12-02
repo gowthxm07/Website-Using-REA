@@ -52,13 +52,12 @@ function resolveEventEntries(eventConfig) {
   const ev = eventConfig?.event || {};
   const rec = eventConfig?.reception || {};
   const cal = eventConfig?.calendar || {};
-  const venue = eventConfig?.venue || {};
   const coupleShort = eventConfig?.couple?.combinedShort || 'Wedding';
 
-  const defaultLocation = !isPlaceholder(venue.fullAddressCopyText)
-    ? venue.fullAddressCopyText.trim()
-    : !isPlaceholder(venue.name)
-      ? venue.name.trim()
+  const cerLocation = !isPlaceholder(ev.venueAddress)
+    ? ev.venueAddress.trim()
+    : !isPlaceholder(ev.venueName)
+      ? ev.venueName.trim()
       : '';
 
   const entries = [];
@@ -82,7 +81,7 @@ function resolveEventEntries(eventConfig) {
       description: !isPlaceholder(cal.weddingDetails)
         ? cal.weddingDetails.trim()
         : `${coupleShort} Wedding Ceremony on ${ev.compactDate || ''} (${ev.timeRangeDisplay || ''} ${ev.timeZoneLabel || 'IST'}).`,
-      location: defaultLocation
+      location: cerLocation
     });
   }
 
@@ -93,7 +92,7 @@ function resolveEventEntries(eventConfig) {
       ? rec.venueAddress.trim()
       : !isPlaceholder(rec.venueName)
         ? rec.venueName.trim()
-        : defaultLocation;
+        : '';
     entries.push({
       key: 'reception',
       startMs: recStartMs,

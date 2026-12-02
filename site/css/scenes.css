@@ -809,6 +809,29 @@
   justify-content: space-between;
 }
 
+.venue-event-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.venue-ceremony-block {
+  padding-bottom: 1.35rem;
+}
+
+.venue-reception-block {
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--color-gold-line);
+}
+
+.venue-schedule-line {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-botanical);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.45rem;
+}
+
 .venue-tamil-pill {
   display: inline-block;
   margin-bottom: 0.75rem;
@@ -819,7 +842,12 @@
   font-size: var(--text-2xl);
   font-weight: 600;
   color: var(--color-charcoal);
+  line-height: 1.2;
   margin-bottom: 0.35rem;
+}
+
+.venue-ceremony-title {
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.95rem);
 }
 
 .venue-location-line {
@@ -827,7 +855,7 @@
   font-size: var(--text-lg);
   color: var(--color-botanical);
   font-weight: 500;
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
 }
 
 .venue-meta-list {

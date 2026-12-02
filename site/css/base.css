@@ -8,6 +8,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   background-color: var(--color-ivory);
   color: var(--color-charcoal);
