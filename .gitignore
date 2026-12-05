@@ -3,6 +3,11 @@ reference_site_raw.html
 extracted/assets/
 extracted/script_4.js
 
+# Original photographer source JPEGs (preserved locally; site serves optimized WebP files)
+bride.jpeg
+groom.jpeg
+bride_groom.jpeg
+
 # Secrets & environment
 .env
 .env.*

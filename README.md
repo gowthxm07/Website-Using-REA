@@ -4,15 +4,15 @@ An editorial wedding invitation web application built from scratch through a str
 
 > **Reference Study vs. Repository Implementation**
 > - **Reference Website Studied:** [`https://kavin-vinitha-reception.vercel.app/`](https://kavin-vinitha-reception.vercel.app/) (studied strictly as the visual and interactive design reference).
-> - **This Repository (`site/`):** A clean-room reconstruction written from scratch for **Praveen Sengodan & Swathi Nachimuthu** (`12 March 2027`), with its own configuration schema (`WEDDING_EVENT`), PS monogram crest, dual-venue support, empty photograph frames awaiting final portraits, and milestone-based QA history. None of the reference couple's photographs or personal assets are shipped in `site/`.
+> - **This Repository (`site/`):** A clean-room reconstruction written from scratch for **Praveen Sengodan & Swathi Nachimuthu** (`12 March 2027`), featuring its own configuration schema (`WEDDING_EVENT`), PS monogram crest, dual-venue support, optimized WebP wedding portraits for the groom, bride, and couple, and milestone-based QA history. None of the reference couple's photographs or personal assets are shipped in `site/`.
 
 ---
 
-## Preview (Final Rebuilt Build — With Reserved Empty Photo Frames)
+## Preview (Final Production Build)
 
-| Desktop Hero (`1280 × 900`) | Desktop Venues (`1280 × 900`) | Mobile Hero (`390 × 844`) | Mobile Venues (`390 × 844`) |
-| :---: | :---: | :---: | :---: |
-| ![Desktop Hero](docs/screenshots/desktop_hero.png) | ![Desktop Venue](docs/screenshots/desktop_venue.png) | ![Mobile Hero](docs/screenshots/mobile_hero.png) | ![Mobile Venue](docs/screenshots/mobile_venue.png) |
+| Desktop Hero (`1280 × 900`) | Desktop Couple (`1280 × 900`) | Desktop Venues (`1280 × 900`) | Mobile Hero (`390 × 844`) | Mobile Couple (`390 × 844`) |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Desktop Hero](docs/screenshots/desktop_hero.png) | ![Desktop Couple](docs/screenshots/desktop_couple.png) | ![Desktop Venue](docs/screenshots/desktop_venue.png) | ![Mobile Hero](docs/screenshots/mobile_hero.png) | ![Mobile Couple](docs/screenshots/mobile_couple.png) |
 
 ---
 
@@ -126,17 +126,17 @@ All features below reflect the actual verified codebase in `site/`:
 
 - **PS Monogram Opening Sequence:** Pre-paint gate prevents unstyled flashes, draws the official `ps-logo.png` crest with a CSS `@property --kv-sweep` conic-gradient reveal (`#kv-intro`), and transitions directly into the main invitation reveal (dismissible via click or `Escape` / `Enter` / `Space`). *Note: An earlier experimental walking-film intro was permanently rejected and removed; only the PS monogram intro is active.*
 - **Eight Structured Editorial Scenes:**
-  1. **Scene 01 — Opening (`#scene-opening`):** Stationery hero frame, PS crest & corner wax seal, couple lockup, schedule CTAs, scroll explore indicator, and reserved hero arch frame.
-  2. **Scene 02 — Invitation Message (`#scene-message`):** Formal English invitation quotes and Groom/Bride portrait plaques.
-  3. **Scene 03 — The Couple (`#scene-couple`):** Primary portrait card and 3-tab gallery switcher (`Moment I`, `Moment II`, `Moment III`) with Lightbox modal guards when portraits are unconfigured.
+  1. **Scene 01 — Opening (`#scene-opening`):** Centered stationery hero frame, PS crest, couple lockup, schedule CTAs, and scroll explore indicator.
+  2. **Scene 02 — Invitation Message (`#scene-message`):** Formal English invitation quotes alongside individual **Groom** (`groom.webp`) and **Bride** (`bride.webp`) portraits with lightbox support.
+  3. **Scene 03 — The Couple (`#scene-couple`):** Primary **Couple Portrait** (`bride_groom.webp`, with `Inspect Full Portrait` lightbox modal) paired with the editorial story note.
   4. **Scene 04 — Celebration Interlude (`#scene-announcement`):** Sculptural announcement quote with ornamental ring divider.
   5. **Scene 05 — Date, Time & Live IST Countdown (`#scene-datetime`):** Sculptural `FRIDAY · 12 · 03 · 2027` lockup, independent cards for Wedding Ceremony and Wedding Reception, live 1-second `Asia/Kolkata` countdown targeting Ceremony (`4:30 AM IST`), and interactive `Live IST Clock` / `Ongoing` / `Completed` preview toggles.
   6. **Scene 06 — Venues & Reception Schematic (`#scene-venue`):** Separate cards clearly distinguishing the Wedding Ceremony temple and the Reception hall, independent Google Maps destination buttons, clipboard address copy with luxury toast notification, and an SVG **Reception Venue Route · Illustrative Schematic** (`Karur -> NH 44 -> Nalam Mahal`).
   7. **Scene 07 — Families (`#scene-family`):** Two-column family pillars for Groom's and Bride's parents.
   8. **Scene 08 — Calendar & Closing (`#scene-closing`):** Closing monogram sweep, single multi-event `.ics` download (RFC 5545 with `VTIMEZONE` `Asia/Kolkata` and two separate `VEVENT`s), and independent Google Calendar buttons for Ceremony and Reception.
 - **Navigation & Smooth Motion:** Fixed frosted-ivory navigation pill, `requestAnimationFrame` scroll progress bar (`3px`), active-section scroll spy, accessible mobile drawer with focus trap + body scroll lock + `Escape` focus restoration, desktop-only Lenis smooth scroll (`lerp: 0.18`), GSAP ScrollTrigger scrub/stagger reveals, split-word masked headings, desktop 3D card tilt, and full `prefers-reduced-motion: reduce` support.
-- **Intentional State Guards:**
-  - **7 Empty Photo Slots:** All 7 personal photo slots (`heroPortrait`, `groomPortrait`, `bridePortrait`, `couplePrimaryPortrait`, `galleryCrops.{hands, closeup, rings}`) are intentionally blank (`src: ''`) until real engagement portraits arrive, displaying warm parchment frames without broken icons and locking `#portrait-lightbox-modal` closed.
+- **Focused Three-Photo Layout & Safeguards:**
+  - **Strictly Three Official Portraits:** Displays `groom.webp`, `bride.webp`, and `bride_groom.webp` with `2:3` aspect-ratio framing and full-screen Lightbox inspection; the unused hero portrait container, 3-tab detail gallery, and placeholder SVGs were completely removed with zero broken frames or empty containers.
   - **Feature Toggles (`WEDDING_EVENT.features`):** `englishOnly: true` suppresses Tamil accordion panels, `guestGreetingEnabled: false` keeps `#guest-personal-banner` hidden even if `?to=` / `?guest=` query parameters are passed, and `audioEnabled: false` ensures zero audio/autoplay.
 
 ---
@@ -202,11 +202,11 @@ Website-Using-REA/
 │   │   ├── motion.js                                # PS intro transition, Lenis, ScrollTrigger, 3D tilt
 │   │   ├── countdown.js                             # Asia/Kolkata countdown engine & preview state switcher
 │   │   ├── calendar.js                              # Dual-VEVENT RFC 5545 .ics export & Google Calendar URLs
-│   │   ├── interactions.js                          # Gallery crop switcher, lightbox guards, clipboard copy, toasts
+│   │   ├── interactions.js                          # Lightbox modal controller, clipboard copy & luxury toasts
 │   │   └── main.js                                  # DOMContentLoaded application bootstrapper
 │   └── assets/
 │       ├── icons/                                   # Transparent ps-logo.png, favicon.svg, fallback monogram SVG
-│       ├── images/                                  # Reserved directory for final couple WebP/AVIF photos (.gitkeep)
+│       ├── images/                                  # Optimized WebP wedding portraits (bride.webp, groom.webp, bride_groom.webp)
 │       ├── film/                                    # Reserved empty directory (.gitkeep; walking film removed)
 │       └── fonts/                                   # Font CDN vs optional local WOFF2 notes
 │
@@ -256,9 +256,10 @@ Each milestone followed a gated workflow (implement -> test in real browser -> w
 | **3C** | Navigation scroll spy, mobile drawer, countdown state machine, RFC 5545 `.ics` export, Google Calendar, gallery tabs, clipboard fallback | [`MILESTONE_3C_COMPLETION_REPORT.md`](MILESTONE_3C_COMPLETION_REPORT.md) |
 | **3D** | Opening intro choreography, GSAP ScrollTrigger timelines, Lenis smooth scrolling, word-mask headings, 3D tilt, reduced-motion support | [`MILESTONE_3D_COMPLETION_REPORT.md`](MILESTONE_3D_COMPLETION_REPORT.md) |
 | **3E-A** | `scripts/optimize_assets.py` Pillow photo optimizer (validated for WebP, AVIF, EXIF removal, orientation fix) and dynamic SVG route schematic hydration | [`MILESTONE_3E_A_COMPLETION_REPORT.md`](MILESTONE_3E_A_COMPLETION_REPORT.md) |
-| **3E-B** | Customized site for Praveen Sengodan & Swathi Nachimuthu, transparent `ps-logo.png` crest integration, dual-event schedules, and intentionally blank photo slots | [`MILESTONE_3E_B_COMPLETION_REPORT.md`](MILESTONE_3E_B_COMPLETION_REPORT.md) |
+| **3E-B** | Customized site for Praveen Sengodan & Swathi Nachimuthu, transparent `ps-logo.png` crest integration, and dual-event schedules | [`MILESTONE_3E_B_COMPLETION_REPORT.md`](MILESTONE_3E_B_COMPLETION_REPORT.md) |
 | **Correction** | Permanently removed the experimental walking-film overlay (retaining the direct PS monogram intro) and separated Temple Ceremony vs. Nalam Mahal Reception venues | [`WALKING_FILM_REMOVAL_AND_VENUE_CORRECTION_REPORT.md`](WALKING_FILM_REMOVAL_AND_VENUE_CORRECTION_REPORT.md) |
 | **3F** | Integrated verified temple Google Maps URL (`https://maps.app.goo.gl/krfHSuRDP8G7ahuP9`), ran 5-viewport responsive QA (`1440px` to `360px`), reduced-motion & build audit | [`MILESTONE_3F_FINAL_QA_REPORT.md`](MILESTONE_3F_FINAL_QA_REPORT.md) |
+| **Photos & Audit** | Integrated optimized WebP portraits (`groom.webp`, `bride.webp`, `bride_groom.webp`), removed all unused photo slots/placeholders, and completed final Vercel pre-deployment audit | — |
 
 ---
 
@@ -289,19 +290,12 @@ Visit `http://localhost:8000` in Chrome, Edge, or Firefox. Press `Ctrl+C` in the
 
 ## Image Replacement Workflow
 
-All seven personal photograph slots (`heroPortrait`, `groomPortrait`, `bridePortrait`, `couplePrimaryPortrait`, and `galleryCrops.{hands, closeup, rings}`) are intentionally left blank in `site/js/config.js` until the final engagement photographs are delivered.
+The production site displays **three official `2:3` wedding portraits** (`site/assets/images/groom.webp`, `bride.webp`, and `bride_groom.webp`) wired through [`site/js/config.js`](site/js/config.js). All unused placeholder slots and wireframe SVGs from earlier milestones have been removed.
 
-When the photographs arrive (requires Python 3 with Pillow installed):
+To update or re-optimize any portrait in the future (requires Python 3 with Pillow installed):
 
-1. Place the original high-resolution source files (`.jpg`, `.jpeg`, `.png`, or `.webp`) in a **separate temporary source folder outside `site/`** (keeping originals untouched) named by target stem:
-   - `hero-couple.*` (`1080 × 1620`, `2:3` portrait, quality `84`)
-   - `groom-portrait.*` (`800 × 1200`, `2:3` portrait, quality `82`)
-   - `bride-portrait.*` (`800 × 1200`, `2:3` portrait, quality `82`)
-   - `couple-primary.*` (`1080 × 1620`, `2:3` portrait, quality `85`)
-   - `detail-hands.*` (`1000 × 800`, `5:4` landscape, quality `82`)
-   - `detail-closeup.*` (`1000 × 800`, `5:4` landscape, quality `82`)
-   - `detail-rings.*` (`1000 × 800`, `5:4` landscape, quality `82`)
-2. Run the existing optimization script (`--avif` is optional to emit `.avif` files alongside `.webp`):
+1. Place high-resolution originals in a **separate temporary source folder outside `site/`** so originals remain untouched.
+2. Convert to EXIF-stripped WebP (`ImageOps.exif_transpose`, `LANCZOS` `2:3` fit, optional `--avif`) or use [`scripts/optimize_assets.py`](scripts/optimize_assets.py):
 
 ```bash
 python scripts/optimize_assets.py --optimize-photos <source_dir>
@@ -309,28 +303,24 @@ python scripts/optimize_assets.py --optimize-photos <source_dir>
 python scripts/optimize_assets.py --optimize-photos <source_dir> --avif
 ```
 
-The script automatically corrects EXIF orientation (`ImageOps.exif_transpose`), strips camera EXIF/GPS metadata, center-crops with headroom bias for vertical portraits (`centering=(0.5, 0.25)`), resizes via `LANCZOS`, and writes optimized `.webp` files to `site/assets/images/`. *(Also supports `--optimize-svgs` for SVG whitespace minification.)*
-
-3. Populate the corresponding `src` (and tune `objectPosition` / `alt` as needed) in `WEDDING_EVENT.assets` inside [`site/js/config.js`](site/js/config.js). Once `couplePrimaryPortrait.src` is set, the lightbox inspection button in Scene 03 enables automatically.
+3. Update `groomPortrait`, `bridePortrait`, or `couplePrimaryPortrait` (`src`, `width`, `height`, `objectPosition`) in [`site/js/config.js`](site/js/config.js) and matching `<img>` attributes in [`site/index.html`](site/index.html).
 
 ---
 
 ## Deployment Status
 
-- The application in `site/` is a self-contained static website (`191,032 B` total disk footprint across HTML, CSS, JS, logo crest, and fallback vectors).
-- [`site/vercel.json`](site/vercel.json) is configured for Vercel static hosting (`site/` set as the Vercel **Root Directory**, no build command, Output Directory `.`).
-- Milestone 3F QA and static production audits are complete.
-- **Live Vercel deployment has not been executed yet** — deployment is intentionally held until the final engagement photographs are added and final approval is given.
+- The application in `site/` is a self-contained static website (`~475 KiB` / `~487 KB` total disk footprint across 26 files including all three WebP photographs, HTML, CSS, JS, logo crest, and vector icon).
+- [`site/vercel.json`](site/vercel.json) is configured for Vercel static hosting (`site/` set as the Vercel **Root Directory**, Framework Preset **Other**, empty Build Command, Output Directory `.`).
+- Final photo optimization, documentation sync, responsive QA, and static production audits are complete.
+- **Live Vercel deployment has not been executed yet** — awaiting manual approval to push and deploy.
 
 ---
 
 ## Limitations and Future Improvements
 
-- **Insert the 7 engagement photographs** once supplied and run them through `scripts/optimize_assets.py`.
-- **Review portrait framing & responsive crops** across desktop and mobile once photos populate the parchment frames.
-- **Deploy `site/` to Vercel** after final visual photo sign-off.
-- **Verify on physical mobile devices** (including iOS Safari and Android Chrome) after deployment.
-- **Verify live links and calendar imports** end-to-end against the deployed URL (external Google Maps destinations, `.ics` calendar import, and cross-timezone checks).
+- **Deploy `site/` to Vercel** after final manual approval.
+- **Verify on physical mobile devices** (including iOS Safari and Android Chrome) after live deployment.
+- **Verify live external links and calendar imports** end-to-end against the deployed URL (`https://maps.app.goo.gl/...`, `.ics` calendar import, and cross-timezone checks).
 
 ---
 

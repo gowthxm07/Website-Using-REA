@@ -163,7 +163,7 @@ export const WEDDING_EVENT = {
       durationMs: 2600
     },
     groomPortrait: {
-      src: 'assets/images/groom.png',
+      src: 'assets/images/groom.webp',
       fallbackSrc: '',
       alt: 'Praveen Sengodan portrait',
       width: 698,
@@ -172,7 +172,7 @@ export const WEDDING_EVENT = {
       lightboxTitle: 'Praveen Sengodan — The Groom'
     },
     bridePortrait: {
-      src: 'assets/images/bride.png',
+      src: 'assets/images/bride.webp',
       fallbackSrc: '',
       alt: 'Swathi Nachimuthu portrait',
       width: 800,
@@ -181,7 +181,7 @@ export const WEDDING_EVENT = {
       lightboxTitle: 'Swathi Nachimuthu — The Bride'
     },
     couplePrimaryPortrait: {
-      src: 'assets/images/bride_groom.png',
+      src: 'assets/images/bride_groom.webp',
       fallbackSrc: '',
       alt: 'Praveen and Swathi couple portrait',
       width: 853,
