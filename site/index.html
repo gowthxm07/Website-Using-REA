@@ -175,28 +175,6 @@
               </button>
             </div>
           </div>
-
-          <!-- Right Editorial Arch Portrait Column (Intentionally Blank Until Supplied) -->
-          <div class="hero-portrait-col reveal-item">
-            <div class="hero-arch-wrapper">
-              <figure class="hero-arch-mask is-photo-empty" id="hero-photo-mask">
-                <img
-                  data-bind-img="heroPortrait"
-                  alt="Praveen and Swathi hero portrait"
-                  width="1080"
-                  height="1620"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                  hidden
-                  aria-hidden="true"
-                />
-              </figure>
-              <div class="hero-kv-floating-seal" title="Praveen & Swathi Monogram" aria-hidden="true">
-                <img src="assets/icons/ps-logo.png" alt="" width="325" height="231" />
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -230,19 +208,26 @@
 
           <!-- English-Only Website: Collapsible Tamil panel omitted -->
 
-          <!-- Groom & Bride Portrait Plaques (Frames Reserved Blank Until Final Photos Arrive) -->
+          <!-- Groom & Bride Portrait Plaques -->
           <div class="credentials-pair-grid">
             <div class="person-plaque">
-              <div class="person-portrait-slot is-photo-empty">
+              <div
+                class="person-portrait-slot"
+                id="groom-portrait-slot"
+                role="button"
+                tabindex="0"
+                aria-label="Inspect full portrait of Praveen Sengodan"
+              >
                 <img
+                  id="groom-portrait-img"
                   class="person-portrait"
+                  src="assets/images/groom.png"
                   data-bind-img="groomPortrait"
                   alt="Praveen Sengodan portrait"
-                  width="800"
-                  height="1200"
+                  width="698"
+                  height="1047"
                   loading="lazy"
-                  hidden
-                  aria-hidden="true"
+                  decoding="async"
                 />
               </div>
               <span class="person-role-label">The Groom</span>
@@ -252,16 +237,23 @@
             <div class="credentials-amp" aria-hidden="true">&amp;</div>
 
             <div class="person-plaque">
-              <div class="person-portrait-slot is-photo-empty">
+              <div
+                class="person-portrait-slot"
+                id="bride-portrait-slot"
+                role="button"
+                tabindex="0"
+                aria-label="Inspect full portrait of Swathi Nachimuthu"
+              >
                 <img
+                  id="bride-portrait-img"
                   class="person-portrait"
+                  src="assets/images/bride.png"
                   data-bind-img="bridePortrait"
                   alt="Swathi Nachimuthu portrait"
                   width="800"
                   height="1200"
                   loading="lazy"
-                  hidden
-                  aria-hidden="true"
+                  decoding="async"
                 />
               </div>
               <span class="person-role-label">The Bride</span>
@@ -285,79 +277,30 @@
         </div>
 
         <div class="couple-editorial-spread">
-          <!-- Primary Portrait Frame (Blank Reservation) -->
+          <!-- Primary Couple Portrait Card -->
           <figure class="couple-main-portrait-card reveal-item">
-            <div class="couple-clip-frame is-photo-empty">
+            <div class="couple-clip-frame">
               <img
                 id="couple-primary-img"
+                src="assets/images/bride_groom.png"
                 data-bind-img="couplePrimaryPortrait"
                 alt="Praveen and Swathi couple portrait"
-                width="1080"
-                height="1620"
+                width="853"
+                height="1280"
                 loading="lazy"
-                hidden
-                aria-hidden="true"
+                decoding="async"
               />
             </div>
             <figcaption class="couple-caption-bar">
               <span class="couple-caption-title" data-bind="couple.combinedShort">Praveen &amp; Swathi</span>
-              <button type="button" id="btn-inspect-portrait" class="crop-tab-btn" hidden aria-hidden="true">
+              <button type="button" id="btn-inspect-portrait" class="crop-tab-btn">
                 Inspect Full Portrait
               </button>
             </figcaption>
           </figure>
 
-          <!-- Secondary Layered Gallery Frame & Editorial Story -->
+          <!-- Editorial Story Companion -->
           <div class="couple-secondary-col">
-            <div class="detail-layer-card reveal-item" id="parallax-detail-card">
-              <div class="detail-crop-viewport is-photo-empty">
-                <img
-                  id="secondary-crop-img"
-                  data-bind-img="galleryHands"
-                  alt="Praveen and Swathi gallery frame I"
-                  width="1000"
-                  height="800"
-                  loading="lazy"
-                  hidden
-                  aria-hidden="true"
-                />
-              </div>
-              <div class="crop-switcher-group">
-                <span id="secondary-crop-caption" class="detail-crop-caption" data-bind="assets.galleryCrops.hands.caption">
-                  Gallery I &middot; Moments Together
-                </span>
-                <div class="crop-tabs-row">
-                  <button
-                    type="button"
-                    id="btn-crop-hands"
-                    class="crop-tab-btn active"
-                    data-crop-mode="hands"
-                    data-bind="assets.galleryCrops.hands.tabLabel"
-                  >
-                    Moment I
-                  </button>
-                  <button
-                    type="button"
-                    id="btn-crop-closeup"
-                    class="crop-tab-btn"
-                    data-crop-mode="closeup"
-                    data-bind="assets.galleryCrops.closeup.tabLabel"
-                  >
-                    Moment II
-                  </button>
-                  <button
-                    type="button"
-                    id="btn-crop-groom"
-                    class="crop-tab-btn"
-                    data-crop-mode="rings"
-                    data-bind="assets.galleryCrops.rings.tabLabel"
-                  >
-                    Moment III
-                  </button>
-                </div>
-              </div>
-            </div>
-
             <div class="editorial-story-note reveal-item">
               <p class="story-eyebrow" data-bind="copy.scene3StoryEyebrow">FRIDAY &middot; 12 MARCH 2027 &middot; CEREMONY &amp; RECEPTION</p>
               <p class="story-quote" data-bind="copy.scene3StoryQuote">
@@ -755,7 +698,7 @@
     </section>
   </main>
 
-  <!-- Full-Screen Portrait Lightbox Modal (Only active when primary portrait is supplied) -->
+  <!-- Full-Screen Portrait Lightbox Modal -->
   <div
     id="portrait-lightbox-modal"
     class="modal-backdrop"
@@ -763,24 +706,24 @@
     aria-modal="true"
     aria-labelledby="lightbox-title"
   >
-    <div class="lightbox-dialog-card is-photo-empty">
+    <div class="lightbox-dialog-card">
       <div class="lightbox-header">
         <span id="lightbox-title" class="lightbox-title" data-bind="assets.couplePrimaryPortrait.lightboxTitle">
-          Praveen S &amp; Swathi N — Portrait
+          Praveen S &amp; Swathi N — Couple Portrait
         </span>
         <button type="button" id="btn-close-lightbox" class="crop-tab-btn" aria-label="Close portrait lightbox">
           Close &times;
         </button>
       </div>
       <img
+        id="lightbox-portrait-img"
+        src="assets/images/bride_groom.png"
         data-bind-img="couplePrimaryPortrait"
         alt="Praveen and Swathi couple portrait"
-        width="1080"
-        height="1620"
+        width="853"
+        height="1280"
         loading="lazy"
         decoding="async"
-        hidden
-        aria-hidden="true"
       />
     </div>
   </div>

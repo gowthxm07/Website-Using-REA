@@ -4,7 +4,6 @@
  * Praveen Sengodan & Swathi Nachimuthu (Friday, 12 March 2027)
  * Wedding Ceremony (Malaiyur Sri Kalyana Kanakagiri Velayutha Swamy Temple)
  * and Wedding Reception (Nalam Mahal) have independent schedules and venue details.
- * Engagement photograph slots remain intentionally empty until final images arrive.
  */
 export const WEDDING_EVENT = {
   // 0. Feature Flags
@@ -155,8 +154,7 @@ export const WEDDING_EVENT = {
     }
   },
 
-  // 6. Logo, PS Intro & Reserved Empty Photograph Slots
-  //    Target replacement filenames are documented in ASSET_REPLACEMENT_MANIFEST.md
+  // 6. Logo, PS Intro & Official Couple Photographs
   assets: {
     monogramImage: 'assets/icons/ps-logo.png',
     monogramFallback: 'assets/icons/ps-logo.png',
@@ -164,71 +162,32 @@ export const WEDDING_EVENT = {
       enabled: true,
       durationMs: 2600
     },
-    heroPortrait: {
-      // Reserved target path: assets/images/hero-couple.webp (1080x1620, 2:3)
-      src: '',
-      fallbackSrc: '',
-      alt: 'Praveen and Swathi hero portrait',
-      width: 1080,
-      height: 1620,
-      objectPosition: 'center 18%'
-    },
     groomPortrait: {
-      // Reserved target path: assets/images/groom-portrait.webp (800x1200, 2:3)
-      src: '',
+      src: 'assets/images/groom.png',
       fallbackSrc: '',
       alt: 'Praveen Sengodan portrait',
-      width: 800,
-      height: 1200,
-      objectPosition: 'center center'
+      width: 698,
+      height: 1047,
+      objectPosition: 'center 18%',
+      lightboxTitle: 'Praveen Sengodan — The Groom'
     },
     bridePortrait: {
-      // Reserved target path: assets/images/bride-portrait.webp (800x1200, 2:3)
-      src: '',
+      src: 'assets/images/bride.png',
       fallbackSrc: '',
       alt: 'Swathi Nachimuthu portrait',
       width: 800,
       height: 1200,
-      objectPosition: 'center center'
+      objectPosition: 'center 25%',
+      lightboxTitle: 'Swathi Nachimuthu — The Bride'
     },
     couplePrimaryPortrait: {
-      // Reserved target path: assets/images/couple-primary.webp (1080x1620, 2:3; shared with Lightbox)
-      src: '',
+      src: 'assets/images/bride_groom.png',
       fallbackSrc: '',
       alt: 'Praveen and Swathi couple portrait',
-      width: 1080,
-      height: 1620,
-      objectPosition: 'center 15%',
-      lightboxTitle: 'Praveen S & Swathi N — Portrait'
-    },
-    galleryCrops: {
-      hands: {
-        // Reserved target path: assets/images/detail-hands.webp (1000x800, 5:4)
-        tabLabel: 'Moment I',
-        src: '',
-        fallbackSrc: '',
-        alt: 'Praveen and Swathi gallery frame I',
-        caption: 'Gallery I · Moments Together',
-        objectPosition: 'center center'
-      },
-      closeup: {
-        // Reserved target path: assets/images/detail-closeup.webp (1000x800, 5:4)
-        tabLabel: 'Moment II',
-        src: '',
-        fallbackSrc: '',
-        alt: 'Praveen and Swathi gallery frame II',
-        caption: 'Gallery II · Portrait Selection',
-        objectPosition: 'center center'
-      },
-      rings: {
-        // Reserved target path: assets/images/detail-rings.webp (1000x800, 5:4)
-        tabLabel: 'Moment III',
-        src: '',
-        fallbackSrc: '',
-        alt: 'Praveen and Swathi gallery frame III',
-        caption: 'Gallery III · Keepsake Detail',
-        objectPosition: 'center center'
-      }
+      width: 853,
+      height: 1280,
+      objectPosition: 'center 20%',
+      lightboxTitle: 'Praveen S & Swathi N — Couple Portrait'
     }
   }
 };

@@ -61,9 +61,7 @@ function splitHeadingsForMotion() {
 function initInteractive3DTilt(isTouchMobile, prefersReducedMotion) {
   if (isTouchMobile || prefersReducedMotion) return;
   const tiltSelectors = [
-    '.hero-arch-wrapper',
     '.couple-main-portrait-card',
-    '.detail-layer-card',
     '.family-pillar-card',
     '.venue-info-card',
     '.venue-schematic-card'
@@ -287,37 +285,6 @@ export function initScrollAndAnimations() {
     { y: 0, opacity: 1, duration: 0.65, stagger: 0.09 },
     0.1
   );
-  openTl.fromTo(
-    '#hero-photo-mask img',
-    { scale: 1.12 },
-    { scale: 1, duration: 1.05, ease: 'power2.out' },
-    0.08
-  );
-
-  // Scene 01 Scroll-Linked Scrub
-  gsap.to('#hero-photo-mask img', {
-    scale: 1.08,
-    yPercent: 5,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '#scene-opening',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: 0.35
-    }
-  });
-
-  gsap.to('.hero-kv-floating-seal', {
-    rotation: 18,
-    y: -18,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '#scene-opening',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: 0.35
-    }
-  });
 
   // Staggered Split-Word Heading Reveals
   document.querySelectorAll('[data-split-ready="true"]').forEach((heading) => {
@@ -395,10 +362,10 @@ export function initScrollAndAnimations() {
       }
     );
     gsap.fromTo(
-      '#parallax-detail-card',
-      { y: 38 },
+      '.editorial-story-note',
+      { y: 30 },
       {
-        y: -34,
+        y: -26,
         ease: 'none',
         scrollTrigger: {
           trigger: '#scene-couple',

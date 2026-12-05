@@ -20,7 +20,7 @@ function setText(selector, value) {
 
 function getPhotoFrameContainer(img) {
   return img.closest(
-    '.hero-arch-mask, .person-portrait-slot, .couple-clip-frame, .detail-crop-viewport, .lightbox-dialog-card'
+    '.person-portrait-slot, .couple-clip-frame, .lightbox-dialog-card'
   );
 }
 
@@ -359,12 +359,10 @@ export function hydrateEventContent(eventConfig) {
   hydrateResidenceBox('[data-bind="families.brideSide.residence"]', families?.brideSide?.residence);
   renderFamilyMembers('[data-bind-list="families.brideSide.members"]', families?.brideSide?.members);
 
-  // Images & Lightbox bindings (blank architectural frames when src is empty)
-  setImage('[data-bind-img="heroPortrait"]', assets?.heroPortrait);
+  // Images & Lightbox bindings (Groom, Bride, and Primary Couple portraits)
   setImage('[data-bind-img="groomPortrait"]', assets?.groomPortrait);
   setImage('[data-bind-img="bridePortrait"]', assets?.bridePortrait);
   setImage('[data-bind-img="couplePrimaryPortrait"]', assets?.couplePrimaryPortrait);
-  setImage('[data-bind-img="galleryHands"]', assets?.galleryCrops?.hands);
 
   const inspectBtn = document.getElementById('btn-inspect-portrait');
   const hasPrimaryPhoto = Boolean(assets?.couplePrimaryPortrait?.src && assets.couplePrimaryPortrait.src.trim());
@@ -374,8 +372,4 @@ export function hydrateEventContent(eventConfig) {
   }
 
   setText('[data-bind="assets.couplePrimaryPortrait.lightboxTitle"]', assets?.couplePrimaryPortrait?.lightboxTitle);
-  setText('[data-bind="assets.galleryCrops.hands.caption"]', assets?.galleryCrops?.hands?.caption);
-  setText('[data-bind="assets.galleryCrops.hands.tabLabel"]', assets?.galleryCrops?.hands?.tabLabel);
-  setText('[data-bind="assets.galleryCrops.closeup.tabLabel"]', assets?.galleryCrops?.closeup?.tabLabel);
-  setText('[data-bind="assets.galleryCrops.rings.tabLabel"]', assets?.galleryCrops?.rings?.tabLabel);
 }

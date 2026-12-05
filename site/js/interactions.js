@@ -167,29 +167,7 @@ export function toggleScene2Tamil(onLayoutRefresh) {
 }
 
 /* --------------------------------------------------------------------------
-   5. Scene 03 — 3-Tab Editorial Crop Switcher
-   -------------------------------------------------------------------------- */
-export function switchEditorialCrop(mode, eventConfig) {
-  const imgEl = document.getElementById('secondary-crop-img');
-  const capEl = document.getElementById('secondary-crop-caption');
-  const crops = eventConfig?.assets?.galleryCrops;
-  if (!imgEl || !capEl || !crops) return;
-
-  const target = crops[mode] || crops.hands;
-  if (!target) return;
-
-  applyImageWithFallback(imgEl, target, '');
-  capEl.textContent = target.caption || '';
-
-  document.querySelectorAll('[data-crop-mode]').forEach((btn) => {
-    const isActive = btn.getAttribute('data-crop-mode') === mode;
-    btn.classList.toggle('active', isActive);
-    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-  });
-}
-
-/* --------------------------------------------------------------------------
-   6. Scene 03 — Portrait Lightbox Modal
+   5. Portrait Lightbox Modal (Supports Couple, Groom & Bride Photographs)
    -------------------------------------------------------------------------- */
 function getModalFocusableElements(modal) {
   return Array.from(
@@ -197,10 +175,22 @@ function getModalFocusableElements(modal) {
   ).filter((el) => !el.disabled && el.offsetParent !== null);
 }
 
-export function openLightboxModal(triggerEl) {
-  if (!isPrimaryPortraitConfigured(activeEventConfig)) return;
+export function openLightboxModal(triggerEl, photoAsset = null) {
+  const asset = photoAsset || activeEventConfig?.assets?.couplePrimaryPortrait;
+  const hasPhoto = Boolean(typeof asset?.src === 'string' && asset.src.trim());
+  if (!hasPhoto) return;
+
   const modal = document.getElementById('portrait-lightbox-modal');
   if (!modal || isLightboxVisible) return;
+
+  const modalImg = document.getElementById('lightbox-portrait-img') || modal.querySelector('img');
+  const titleEl = document.getElementById('lightbox-title');
+  if (modalImg) {
+    applyImageWithFallback(modalImg, asset, '');
+  }
+  if (titleEl) {
+    titleEl.textContent = asset.lightboxTitle || asset.alt || '';
+  }
 
   lastFocusedBeforeLightbox = triggerEl || document.activeElement;
   isLightboxVisible = true;
@@ -301,30 +291,39 @@ export function initInteractions(eventConfig, { isMobileNavOpenFn, onLayoutRefre
     tamilBtn.addEventListener('click', () => toggleScene2Tamil(onLayoutRefresh));
   }
 
-  // Couple detail crop switcher
-  document.querySelectorAll('[data-crop-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-crop-mode');
-      switchEditorialCrop(mode, eventConfig);
-    });
-  });
-
-  // Portrait lightbox triggers & modal handlers (disabled cleanly if portrait not yet supplied)
+  // Portrait lightbox triggers & modal handlers for Couple, Groom & Bride portraits
   const inspectBtn = document.getElementById('btn-inspect-portrait');
   const primaryImg = document.getElementById('couple-primary-img');
+  const groomSlot = document.getElementById('groom-portrait-slot');
+  const brideSlot = document.getElementById('bride-portrait-slot');
   const closeLightboxBtn = document.getElementById('btn-close-lightbox');
   const lightboxModal = document.getElementById('portrait-lightbox-modal');
   const portraitAvailable = isPrimaryPortraitConfigured(eventConfig);
 
+  function bindPortraitTrigger(el, asset, focusTarget = el) {
+    if (!el || !asset?.src || !asset.src.trim()) return;
+    el.addEventListener('click', () => openLightboxModal(focusTarget, asset));
+    if (el.getAttribute('role') === 'button') {
+      el.addEventListener('keydown', (evt) => {
+        if (evt.key === 'Enter' || evt.key === ' ') {
+          evt.preventDefault();
+          openLightboxModal(focusTarget, asset);
+        }
+      });
+    }
+  }
+
   if (inspectBtn && portraitAvailable) {
-    inspectBtn.addEventListener('click', () => openLightboxModal(inspectBtn));
+    bindPortraitTrigger(inspectBtn, eventConfig?.assets?.couplePrimaryPortrait, inspectBtn);
   }
   if (primaryImg) {
     primaryImg.style.cursor = portraitAvailable ? 'pointer' : 'default';
     if (portraitAvailable) {
-      primaryImg.addEventListener('click', () => openLightboxModal(inspectBtn || primaryImg));
+      bindPortraitTrigger(primaryImg, eventConfig?.assets?.couplePrimaryPortrait, inspectBtn || primaryImg);
     }
   }
+  bindPortraitTrigger(groomSlot, eventConfig?.assets?.groomPortrait, groomSlot);
+  bindPortraitTrigger(brideSlot, eventConfig?.assets?.bridePortrait, brideSlot);
   if (closeLightboxBtn) {
     closeLightboxBtn.addEventListener('click', closeLightboxModal);
   }
